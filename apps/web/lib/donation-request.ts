@@ -7,6 +7,7 @@ import { scrollToSection } from "@/lib/scroll-to-section";
  * разных колонках страницы не делят состояние, форма сама слушает и сама
  * выбирает пресет своим же `selectPreset`.
  */
+export const DONATION_DESKTOP_QUERY = "(min-width: 901px)";
 export const DONATION_REQUEST_EVENT = "donation-request";
 
 export interface DonationRequestDetail {

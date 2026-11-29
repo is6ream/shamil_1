@@ -282,31 +282,58 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .compactOnMobile { gap: 9px; padding: 15px 18px; border-radius: 16px; }
-  .compactOnMobile .title { font-size: 21px; }
-  .compactOnMobile .headline { font-size: 20px; }
-  .compactOnMobile .subline { font-size: 12px; }
-  .compactOnMobile .actions { gap: 4px; }
-  .compactOnMobile .actions button { min-height: 37px; height: 37px; padding-inline: 6px; font-size: 12px; }
-  .compactOnMobile .other { margin-left: 0; }
-  .compactOnMobile .note { font-size: 11px; }
-  @container stage (max-width: 600px) {
-    .compactOnMobile .actions {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(130px, 1.45fr);
-    }
-  }
-}
 @media (min-width: 901px) {
-  .compactOnMobile .chip { background: #fffdf8; box-shadow: inset 0 0 0 1px #d9c8ad; }
-  .compactOnMobile .chip:hover:not(:disabled) { background: #faf0e1; }
-  .compactOnMobile .chip:active:not(:disabled) { background: #f1e3cd; }
+  .compactOnMobile {
+    display: grid;
+    gap: 9px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: #fcf9f2;
+  }
 
+  .compactOnMobile .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(55%);
+    align-items: baseline;
+    gap: 3px 8px;
+  }
+
+  .compactOnMobile :is(.heading, .figures) { display: contents; }
+  .compactOnMobile .eyebrow { grid-column: 1 / -1; }
+  .compactOnMobile :is(.title, .headline) {
+    margin: 0;
+    font-size: clamp(17px, 1.55vw, 25px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  .compactOnMobile .headline { grid-column: 2; grid-row: 2; text-align: end; }
+  .compactOnMobile .subline { grid-column: 1 / -1; margin: 0; font-size: 12px; text-align: end; }
+  .compactOnMobile .track { height: 7px; }
+  .compactOnMobile .actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(126px, 1.25fr);
+    gap: 6px;
+  }
+  .compactOnMobile :is(.chip, .other) {
+    grid-column: auto;
+    height: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 5px 6px;
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  .compactOnMobile .chip { border: 1px solid #d2bc9e; background: #fffdf8; }
+  .compactOnMobile .chip:hover:not(:disabled) { background: #f4e7d3; }
+  .compactOnMobile .chip:active:not(:disabled) { background: #f1e3cd; }
   .compactOnMobile .other {
+    gap: 6px;
     --grad-cta: var(--checkout-cta-bg);
     --cta-hover: var(--checkout-cta-hover);
     --cta-active: var(--checkout-cta-active);
     --cta-text: var(--checkout-cta-text);
     --cta-border: var(--checkout-cta-border);
   }
+  .compactOnMobile .note { font-size: 11px; }
 }

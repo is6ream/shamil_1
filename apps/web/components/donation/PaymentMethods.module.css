@@ -157,3 +157,57 @@
 :global([data-donation-drag-handle]) ~ :global(form) .logoSbp { width: 29px; }
 :global([data-donation-drag-handle]) ~ :global(form) :is(.logoSberPay, .logoTPay) { width: 58px; }
 }
+
+@media (min-width: 901px) {
+  :global([data-donation-drag-handle]) ~ :global(form) .legend {
+    margin-block-end: 4px;
+    font-size: 13px;
+  }
+
+  :global([data-donation-drag-handle]) ~ :global(form) .grid { gap: 5px; }
+
+  :global([data-donation-drag-handle]) ~ :global(form) .tile {
+    min-height: 61px;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 10px;
+  }
+
+  :global([data-donation-drag-handle]) ~ :global(form) .wide {
+    min-height: 44px;
+    gap: 8px;
+    padding-inline: 9px;
+  }
+
+  :global([data-donation-drag-handle]) ~ :global(form) .tile:not(.wide) {
+    --payment-logo-width: 56px;
+    display: grid;
+    grid-template-rows: 32px minmax(2.3em, auto);
+    justify-content: stretch;
+    align-items: start;
+    justify-items: center;
+    gap: 3px;
+    padding-block: 8px 6px;
+    font-size: 11px;
+  }
+
+  :global([data-donation-drag-handle]) ~ :global(form) .tile:not(.wide) .icon {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    width: min(var(--payment-logo-width), 100%);
+    height: 32px;
+  }
+
+  :global([data-donation-drag-handle]) ~ :global(form) .tile:not(.wide) .text { text-align: center; }
+  :global([data-donation-drag-handle]) ~ :global(form) .tile:not(.wide) .icon svg { width: 30px; height: 30px; }
+  :global([data-donation-drag-handle]) ~ :global(form) .wide .icon svg { width: 26px; height: 26px; }
+  :global([data-donation-drag-handle]) ~ :global(form) .logoSbp { width: 27px; }
+  :global([data-donation-drag-handle]) ~ :global(form) .logoSberPay { width: 50px; }
+  :global([data-donation-drag-handle]) ~ :global(form) .logoTPay { width: 54px; }
+  :global([data-donation-drag-handle]) ~ :global(form) .label { font-size: 11px; line-height: 1.15; }
+  :global([data-donation-drag-handle]) ~ :global(form) .wide .label { font-size: 12px; }
+
+  @container (max-width: 315px) {
+    :global([data-donation-drag-handle]) ~ :global(form) .tile:not(.wide) { --payment-logo-width: 46px; }
+    :global([data-donation-drag-handle]) ~ :global(form) .tile:not(.wide) .label { font-size: 10px; }
+  }
+}

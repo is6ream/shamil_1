@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 
 import { AMOUNT_PRESETS_RUBLES } from "@/components/donation/donation-form.model";
 import { ArrowRightIcon } from "@/components/icons/Icons";
 import { ACTIVE_GOAL, PAGES } from "@/lib/content";
-import { requestDonation } from "@/lib/donation-request";
+import { DONATION_DESKTOP_QUERY, requestDonation } from "@/lib/donation-request";
 import { formatRubles } from "@/lib/goal-progress";
 import type { ActiveGoal } from "@/lib/goal-progress";
 import { stageFigures } from "@/lib/stage-card";
@@ -40,6 +40,13 @@ export function StageCard({ goal, isPreview = false, className, compactOnMobile 
     compactOnMobile && styles.compactOnMobile,
     className,
   ].filter(Boolean).join(" ");
+
+  function openDonation(event: MouseEvent<HTMLButtonElement>, amount: number | null) {
+    if (compactOnMobile && window.matchMedia(DONATION_DESKTOP_QUERY).matches) {
+      event.currentTarget.focus({ preventScroll: true });
+    }
+    requestDonation(amount);
+  }
 
   return (
     <section className={rootClass} aria-labelledby={titleId} data-state={figures.state}>
@@ -78,13 +85,13 @@ export function StageCard({ goal, isPreview = false, className, compactOnMobile 
             type="button"
             className={styles.chip}
             disabled={isPreview}
-            onClick={() => requestDonation(rubles)}
+            onClick={(event) => openDonation(event, rubles)}
           >
             {formatRubles(rubles)}
           </button>
         ))}
 
-        <button type="button" className={`action-gold ${styles.other}`} disabled={isPreview} onClick={() => requestDonation(null)}>
+        <button type="button" className={`action-gold ${styles.other}`} disabled={isPreview} onClick={(event) => openDonation(event, null)}>
           {ACTIVE_GOAL.otherAmount}
           <ArrowRightIcon className={styles.otherIcon} aria-hidden="true" />
         </button>

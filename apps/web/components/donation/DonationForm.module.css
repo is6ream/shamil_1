@@ -357,26 +357,29 @@
 
 @media (min-width: 901px) {
   .card:has([data-donation-drag-handle]) {
-    zoom: 1.25;
-    padding: 23px 26px 18px;
-    border: 1px solid #fff4df;
-    border-radius: 34px;
-    background: linear-gradient(135deg, rgb(255 246 229 / var(--donation-alpha)), rgb(248 233 211 / var(--donation-alpha)));
-    backdrop-filter: blur(8px);
-    box-shadow: inset 0 1px 0 #fff;
+    padding: 9px 14px 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
   }
-  .header[data-donation-drag-handle] .title { font-size: 24px; }
-  .header[data-donation-drag-handle] .subtitle { font-size: 14px; }
-  .header[data-donation-drag-handle] .mark { display: block; }
-  .header[data-donation-drag-handle] ~ .form .customAmount { font-size: 14px; }
-  .header[data-donation-drag-handle] ~ .form .submit { font-weight: 500; }
-  .header[data-donation-drag-handle] ~ .form .submit[aria-disabled="true"] {
-    --cta-disabled: var(--grad-cta);
-    --cta-disabled-text: var(--cta-text);
-    box-shadow: var(--shadow-cta);
-  }
-}
 
-@media (min-width: 901px) and (prefers-reduced-transparency: reduce) {
-  .card:has([data-donation-drag-handle]) { background: #fcf0dd; backdrop-filter: none; }
+  .header[data-donation-drag-handle] .title { font-size: clamp(16px, 5.2cqi, 18px); line-height: 1.16; }
+  .header[data-donation-drag-handle] .subtitle { margin-top: 4px; font-size: 12px; line-height: 1.3; }
+  .header[data-donation-drag-handle] .mark { display: none; }
+
+  .header[data-donation-drag-handle] ~ .form { margin-top: 10px; }
+  .header[data-donation-drag-handle] ~ .form,
+  .header[data-donation-drag-handle] ~ .form .controls { gap: 8px; }
+  .header[data-donation-drag-handle] ~ .form .mode { min-height: 44px; gap: 5px; font-size: 12px; }
+  .header[data-donation-drag-handle] ~ .form .mode svg { width: 15px; height: 15px; }
+  .header[data-donation-drag-handle] ~ .form .groupLabel { font-size: 13px; }
+  .header[data-donation-drag-handle] ~ .form .customAmount { min-height: 36px; font-size: 12px; }
+  .header[data-donation-drag-handle] ~ .form .submit { min-height: 46px; padding: 7px 12px; font-size: 15px; }
+  .header[data-donation-drag-handle] ~ .form .note { font-size: 11px; line-height: 1.25; }
+
+  @container (max-width: 315px) {
+    .header[data-donation-drag-handle] ~ .form .mode { gap: 3px; font-size: 10px; }
+  }
 }

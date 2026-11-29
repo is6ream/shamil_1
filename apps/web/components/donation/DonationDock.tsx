@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 
-import { ArrowRightIcon, HeartIcon } from "@/components/icons/Icons";
+import { HeartIcon } from "@/components/icons/Icons";
 import type { Region } from "@/lib/api/types";
+import { DONATION_DESKTOP_QUERY } from "@/lib/donation-request";
 import { SECTION_IDS } from "@/lib/content";
 import { REVEAL_SECTION_EVENT } from "@/lib/scroll-to-section";
 
@@ -21,9 +22,8 @@ type Drag = { id: number; handle: HTMLElement; offsetX: number; offsetY: number 
 
 function fit(position: Position, panel: HTMLElement): Position {
   const { clientWidth, clientHeight } = document.documentElement;
-  const left = window.matchMedia("(min-width: 901px)").matches ? 56 : INSET;
   return {
-    x: Math.max(left, Math.min(position.x, clientWidth - panel.offsetWidth - INSET)),
+    x: Math.max(INSET, Math.min(position.x, clientWidth - panel.offsetWidth - INSET)),
     y: Math.max(INSET, Math.min(position.y, clientHeight - panel.offsetHeight - INSET)),
   };
 }
@@ -31,66 +31,63 @@ function fit(position: Position, panel: HTMLElement): Position {
 export function DonationDock({ regions }: { readonly regions: readonly Region[] }) {
   const launcher = useRef<HTMLButtonElement>(null);
   const minimize = useRef<HTMLButtonElement>(null);
-  const desktopMinimize = useRef<HTMLButtonElement>(null);
-  const notice = useRef<HTMLDivElement>(null);
-  const noticeAction = useRef<HTMLButtonElement>(null);
-  const noticeIdle = useRef(false);
+  const returnFocus = useRef<HTMLElement>(null);
+  const scroll = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
   const drag = useRef<Drag | null>(null);
   const focusFrame = useRef(0);
   const [open, setOpen] = useState(false);
   const [openedOnce, setOpenedOnce] = useState(false);
   const [position, setPosition] = useState<Position | null>(null);
-  const [reminding, clearReminder, moveReminderFocus] = useDonationReminder(launcher, openedOnce);
-  const showNotice = reminding === "notice" && !openedOnce;
+  const [reminding, clearReminder] = useDonationReminder(launcher, openedOnce);
 
-  const expand = useCallback(() => {
+  const expand = useCallback((source?: HTMLElement) => {
     if (!panel.current?.hidden) return;
+    returnFocus.current = source ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setOpenedOnce(true);
     clearReminder();
     setOpen(true);
     cancelAnimationFrame(focusFrame.current);
     focusFrame.current = requestAnimationFrame(() => {
-      const close = desktopMinimize.current?.getClientRects().length ? desktopMinimize.current : minimize.current;
-      close?.focus({ preventScroll: true });
+      if (window.matchMedia(DONATION_DESKTOP_QUERY).matches) scroll.current?.scrollTo(0, 0);
+      minimize.current?.focus({ preventScroll: true });
     });
   }, [clearReminder]);
 
-  function dismissNotice() {
-    clearReminder();
-    cancelAnimationFrame(focusFrame.current);
-    focusFrame.current = requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
-  }
-
-  const dismissIfIdle = useCallback(() => {
-    if (noticeIdle.current && notice.current?.matches(":not(:hover, :focus-within)")) clearReminder();
-  }, [clearReminder]);
-
-  useEffect(() => {
-    if (!showNotice) return;
-    if (moveReminderFocus.current) noticeAction.current?.focus({ preventScroll: true });
-    noticeIdle.current = false;
-    const timer = window.setTimeout(() => {
-      noticeIdle.current = true;
-      dismissIfIdle();
-    }, 10000);
-    return () => window.clearTimeout(timer);
-  }, [dismissIfIdle, moveReminderFocus, showNotice]);
-
-  function finishDrag(id: number) {
+  const finishDrag = useCallback((id: number) => {
     const current = drag.current;
     if (current?.id !== id) return;
     drag.current = null;
     panel.current?.removeAttribute("data-dragging");
     if (current.handle.hasPointerCapture(id)) current.handle.releasePointerCapture(id);
-  }
+  }, []);
 
-  function collapse() {
+  const collapse = useCallback(() => {
     if (drag.current) finishDrag(drag.current.id);
     setOpen(false);
     cancelAnimationFrame(focusFrame.current);
-    focusFrame.current = requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
-  }
+    focusFrame.current = requestAnimationFrame(() => {
+      const target = window.matchMedia(DONATION_DESKTOP_QUERY).matches ? returnFocus.current : launcher.current;
+      if (target?.isConnected) target.focus({ preventScroll: true });
+      if (!target || document.activeElement !== target || target === document.body) {
+        launcher.current?.focus({ preventScroll: true });
+      }
+    });
+  }, [finishDrag]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onEscape(event: KeyboardEvent) {
+      if (!window.matchMedia(DONATION_DESKTOP_QUERY).matches) return;
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+      const active = document.activeElement;
+      if (active !== document.body && !panel.current?.contains(active)) return;
+      event.preventDefault();
+      collapse();
+    }
+    window.addEventListener("keydown", onEscape);
+    return () => window.removeEventListener("keydown", onEscape);
+  }, [collapse, open]);
 
   useEffect(() => {
     const dock = panel.current;
@@ -124,11 +121,25 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
         return next.x === current.x && next.y === current.y ? current : next;
       });
     }
+    const viewport = window.visualViewport;
+    function syncViewport() {
+      if (!dock) return;
+      const keyboardInset = window.matchMedia(DONATION_DESKTOP_QUERY).matches && viewport?.scale === 1
+        ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+        : 0;
+      dock.style.setProperty("--dock-keyboard", `${keyboardInset}px`);
+      if (keyboardInset > 0) setPosition(null);
+      else resize();
+    }
     const observer = new ResizeObserver(resize);
     observer.observe(dock);
     window.addEventListener("resize", resize);
-    resize();
+    viewport?.addEventListener("resize", syncViewport);
+    viewport?.addEventListener("scroll", syncViewport);
+    syncViewport();
     return () => {
+      viewport?.removeEventListener("resize", syncViewport);
+      viewport?.removeEventListener("scroll", syncViewport);
       observer.disconnect();
       window.removeEventListener("resize", resize);
     };
@@ -175,10 +186,10 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
         hidden={open}
         aria-expanded={open}
         aria-controls={SECTION_IDS.donate}
-        data-reminding={reminding === "nudge" && !openedOnce ? "" : undefined}
-        data-notice={showNotice ? "" : undefined}
-        onClick={expand}
+        data-visited={openedOnce}
+        data-reminding={reminding && !openedOnce ? "" : undefined}
         onAnimationEnd={clearReminder}
+        onClick={(event) => expand(event.currentTarget)}
       >
         <span className={styles.emblem}><HeartIcon /></span>
         <span className={styles.label}><strong>Пожертвовать</strong><small>На строительство мечети</small></span>
@@ -186,40 +197,6 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
           <path d="m4 12 6-6 6 6" />
         </svg>
       </button>
-      <div
-        ref={notice}
-        className={styles.notice}
-        role="group"
-        aria-label="Поддержите строительство мечети"
-        hidden={!showNotice}
-        onPointerLeave={dismissIfIdle}
-        onBlur={event => {
-          if (!event.currentTarget.contains(event.relatedTarget)) requestAnimationFrame(dismissIfIdle);
-        }}
-        onKeyDown={event => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            dismissNotice();
-          }
-        }}
-      >
-        <div className={styles.noticeHeading}>
-          <span className={styles.emblem}><HeartIcon /></span>
-          <strong>Поддержите строительство</strong>
-          <button type="button" className={styles.noticeClose} aria-label="Закрыть напоминание" onClick={dismissNotice}>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-              <path d="m5 5 10 10M15 5 5 15" />
-            </svg>
-          </button>
-        </div>
-        <button ref={noticeAction} type="button" className={styles.noticeAction}
-          aria-expanded={open} aria-controls={SECTION_IDS.donate} onClick={expand}>
-          Пожертвовать <ArrowRightIcon />
-        </button>
-      </div>
-      <span className={styles.noticeAnnouncement} role="status">
-        {showNotice && "Поддержите строительство мечети. Форма пожертвования доступна внизу экрана."}
-      </span>
       <aside
         ref={panel}
         id={SECTION_IDS.donate}
@@ -233,20 +210,16 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
-        onKeyDown={event => {
-          if (event.key === "Escape" && !event.defaultPrevented) {
+        onKeyDown={(event) => {
+          if (!window.matchMedia(DONATION_DESKTOP_QUERY).matches && event.key === "Escape" && !event.defaultPrevented) {
             event.preventDefault();
             collapse();
           }
         }}
       >
-        <button ref={desktopMinimize} className={`${styles.minimize} ${styles.desktopMinimize}`} type="button"
-          aria-label="Свернуть форму" aria-expanded={open} aria-controls={SECTION_IDS.donate} onClick={collapse}>
-          {minimizeGlyph}
-        </button>
-        <div className={styles.scroll}>
+        <div ref={scroll} className={styles.scroll}>
           <DonationAdapter regions={regions} headerAction={
-            <button ref={minimize} className={`${styles.minimize} ${styles.mobileMinimize}`} type="button"
+            <button ref={minimize} className={styles.minimize} type="button"
               aria-label="Свернуть форму" aria-expanded={open} aria-controls={SECTION_IDS.donate} onClick={collapse}>
               {minimizeGlyph}
             </button>

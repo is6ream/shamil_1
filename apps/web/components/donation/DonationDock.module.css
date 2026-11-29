@@ -1,5 +1,4 @@
 .launcher,
-.notice,
 .panel {
   --dock-edge: 18px;
   position: fixed;
@@ -95,115 +94,6 @@
 
 .minimize:hover { background: #ead3ad; }
 .minimize svg { width: 17px; height: 17px; }
-.notice, .noticeAnnouncement, .desktopMinimize { display: none; }
-
-@media (min-width: 901px) {
-  .launcher[data-notice] { display: none; }
-  :global(body):has(dialog[open]) :is(.launcher, .notice) { visibility: hidden; }
-  :global(html):has(.notice:not([hidden])) { scroll-padding-bottom: 148px; }
-  .launcher, .notice {
-    width: min(252px, calc(100% - 2 * var(--dock-edge)));
-    border-radius: 15px;
-  }
-
-  .launcher {
-    grid-template-columns: 34px minmax(0, 1fr) 12px;
-    gap: 8px;
-    min-height: 56px;
-    padding: 7px 9px;
-  }
-
-  .launcher .emblem { background: #fff3dcaf; }
-  .emblem { width: 34px; height: 34px; border-radius: 9px; background: #f9e4b9; color: #302113; }
-  .label { gap: 0; }
-  .label small, .chevron { color: #4f351b; }
-  .label small { font-size: 12px; }
-
-  .notice:not([hidden]) {
-    display: grid;
-    gap: 8px;
-    padding: 8px;
-    border: 1px solid #e5ba7b;
-    background: #092643;
-    color: #fff5e6;
-    box-shadow: 0 5px 14px #00112463;
-  }
-
-  .noticeAnnouncement {
-    display: block;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .noticeHeading {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) 44px;
-    align-items: center;
-    gap: 7px;
-  }
-  .noticeHeading strong { font-size: 14px; line-height: 1.15; }
-  .noticeClose, .noticeAction {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0;
-    border-radius: 9px;
-    font: 700 14px/1.24 var(--font-text);
-    cursor: pointer;
-  }
-  .noticeClose svg, .noticeAction svg { width: 19px; height: 19px; }
-
-  :is(.launcher, .noticeClose, .noticeAction) {
-    border: 1px solid var(--landing-cta-border);
-    background: var(--landing-cta-bg);
-    color: var(--landing-cta-text);
-    box-shadow: inset 0 1px 0 #fff5e4b3, 0 5px 14px #00112436;
-  }
-  :is(.launcher, .noticeClose, .noticeAction):hover { background: var(--landing-cta-hover); }
-  :is(.launcher, .noticeClose, .noticeAction):active { background: var(--landing-cta-active); }
-  :is(.launcher, .noticeClose, .noticeAction):focus-visible {
-    outline: 2px solid #15364f;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 3px #fff3dc, 0 0 0 5px #15364f;
-  }
-
-  .panel {
-    --cta-bg: var(--checkout-cta-bg);
-    --grad-cta: var(--cta-bg);
-    --cta-hover: var(--checkout-cta-hover);
-    --cta-active: var(--checkout-cta-active);
-    --cta-text: var(--checkout-cta-text);
-    --cta-border: var(--checkout-cta-border);
-    width: min(655px, calc(100% - 2 * var(--dock-edge)));
-    border: 0;
-    border-radius: 43px;
-    background: transparent;
-    backdrop-filter: none;
-  }
-
-  .scroll { max-height: var(--dock-height); }
-  .mobileMinimize { display: none; }
-  .desktopMinimize {
-    display: grid;
-    position: absolute;
-    inset: 24px calc(100% + 8px) auto auto;
-  }
-  .desktopMinimize:active { background: #dfc294; }
-}
-
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .notice:not([hidden]) { animation: noticeIn 400ms cubic-bezier(.2, .8, .2, 1) both; }
-}
-
-@keyframes noticeIn {
-  from { opacity: 0; transform: translateY(9px); }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .panel [data-donation-drag-handle] { cursor: grab; }
   .panel[data-dragging] [data-donation-drag-handle] { cursor: grabbing; user-select: none; }
@@ -213,27 +103,95 @@
   .launcher, .panel { --dock-edge: 12px; }
 }
 
-.launcher[data-reminding] {
-  animation: reminder 850ms ease-in-out both;
-  transform-origin: 85% 70%;
-}
-
-@keyframes reminder {
-  0%, 100% { transform: none; box-shadow: 0 10px 24px #04152661; }
-  23% { transform: translateY(-5px) rotate(-1.5deg); box-shadow: 0 12px 26px #04152658, 0 0 0 4px #d6a96a5c; }
-  47% { transform: translateY(-1px) rotate(1deg); }
-  67% { transform: translateY(-3px) rotate(-.65deg); }
-  85% { transform: none; box-shadow: 0 10px 24px #04152661, 0 0 0 2px #d6a96a20; }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (width < 901px) {
   .launcher[data-reminding] {
-    animation-name: reminderHighlight;
-    /* Keep the stationary highlight visible under the global reduced-motion rule. */
-    animation-duration: 850ms !important;
+    animation: reminder 850ms ease-in-out both;
+    transform-origin: 85% 70%;
   }
-  @keyframes reminderHighlight {
-    0%, 100% { box-shadow: 0 10px 24px #04152661; }
-    40% { box-shadow: 0 10px 24px #04152661, 0 0 0 4px #d6a96a80; }
+
+  @keyframes reminder {
+    0%, 100% { transform: none; box-shadow: 0 10px 24px #04152661; }
+    23% { transform: translateY(-5px) rotate(-1.5deg); box-shadow: 0 12px 26px #04152658, 0 0 0 4px #d6a96a5c; }
+    47% { transform: translateY(-1px) rotate(1deg); }
+    67% { transform: translateY(-3px) rotate(-.65deg); }
+    85% { transform: none; box-shadow: 0 10px 24px #04152661, 0 0 0 2px #d6a96a20; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .launcher[data-reminding] {
+      animation-name: reminderHighlight;
+      /* Keep the stationary highlight visible under the global reduced-motion rule. */
+      animation-duration: 850ms !important;
+    }
+    @keyframes reminderHighlight {
+      0%, 100% { box-shadow: 0 10px 24px #04152661; }
+      40% { box-shadow: 0 10px 24px #04152661, 0 0 0 4px #d6a96a80; }
+    }
+  }
+}
+
+@media (min-width: 901px) {
+  :global(body):has(dialog:modal) .launcher { visibility: hidden; }
+
+  .launcher {
+    grid-template-columns: 40px minmax(0, 1fr) 23px;
+    gap: 11px;
+    width: 284px;
+    min-height: 64px;
+    padding: 8px 11px;
+    border-color: #fff0ce;
+    border-radius: 17px;
+    background: linear-gradient(116deg, #f8dfab 2%, #eec88c 54%, #d5a265 100%);
+    color: #2c190a;
+    box-shadow: inset 0 1px 0 #fff6df, 0 8px 24px rgb(3 25 43 / 36%);
+    text-align: start;
+  }
+
+  .launcher:hover { background: linear-gradient(116deg, #ffebc3 2%, #f4d39e 54%, #e1b77d 100%); }
+  .launcher:active { background: #e5b579; }
+  .launcher:focus-visible { outline: 2px solid var(--night-soft); outline-offset: 2px; }
+  .emblem { width: 40px; height: 40px; background: #0c2b46; color: #ffdfa4; }
+  .emblem svg { width: 21px; height: 21px; }
+  .label { gap: 3px; }
+  .label strong { font-size: 17px; line-height: 1.1; }
+  .label small { color: #4c351d; font-size: 12px; line-height: 1.25; }
+  .chevron { justify-self: center; width: 15px; height: 15px; color: inherit; }
+
+  .panel {
+    --dock-bottom: calc(max(var(--dock-edge), env(safe-area-inset-bottom)) + var(--dock-keyboard, 0px));
+    --dock-height: calc(100dvh - var(--dock-bottom) - max(var(--dock-edge), env(safe-area-inset-top)));
+    --cta-bg: var(--checkout-cta-bg);
+    --grad-cta: var(--cta-bg);
+    --cta-hover: var(--checkout-cta-hover);
+    --cta-active: var(--checkout-cta-active);
+    --cta-text: var(--checkout-cta-text);
+    --cta-border: var(--checkout-cta-border);
+    inset-block-end: var(--dock-bottom);
+    width: min(456px, calc(100% - 2 * var(--dock-edge)));
+    border-color: #fff4df;
+    border-radius: 18px;
+    box-shadow: 0 14px 45px rgb(3 18 33 / 35%), inset 0 1px 0 #fff;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .panel {
+      background: linear-gradient(145deg, rgb(251 245 233 / 96%), rgb(240 223 196 / 96%));
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .panel { background: #fbf0df; backdrop-filter: none; }
+  }
+
+  .scroll { scroll-padding-block: 8px; }
+  .minimize { flex-basis: 44px; align-self: auto; width: 44px; height: 44px; background: #f8edd9; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .launcher[data-visited="false"] .emblem svg { animation: heart-pulse 650ms ease-in-out 350ms 1; }
+  }
+
+  @keyframes heart-pulse {
+    50% { transform: scale(1.14); }
   }
 }

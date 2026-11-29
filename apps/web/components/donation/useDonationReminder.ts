@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useState, type RefObject } from "react";
+
+import { DONATION_DESKTOP_QUERY } from "@/lib/donation-request";
 
 type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
@@ -22,19 +24,18 @@ function playChime(sound: AudioContext) {
 }
 
 export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null>, openedOnce: boolean) {
-  const [reminding, setReminding] = useState<"notice" | "nudge" | null>(null);
-  const moveFocus = useRef(false);
+  const [reminding, setReminding] = useState(false);
 
   useEffect(() => {
     if (openedOnce) return;
     const Audio = window.AudioContext ?? (window as AudioWindow).webkitAudioContext;
-    const desktop = window.matchMedia("(min-width: 901px)");
+    const desktop = window.matchMedia(DONATION_DESKTOP_QUERY);
     let sound: AudioContext | undefined;
-    let elapsed = 0;
+    let elapsed = false;
     let closeTimer: number | undefined;
 
     function prepareSound(event: Event) {
-      if (!event.isTrusted || (event.target instanceof Node && launcher.current?.contains(event.target)) || !Audio) return;
+      if (desktop.matches || !event.isTrusted || (event.target instanceof Node && launcher.current?.contains(event.target)) || !Audio) return;
       try {
         sound ??= new Audio();
         if (sound.state === "suspended") void sound.resume().catch(() => {});
@@ -47,7 +48,6 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
       document.removeEventListener("pointerup", prepareSound);
       document.removeEventListener("keydown", prepareSound);
       document.removeEventListener("visibilitychange", remind);
-      document.removeEventListener("close", remind, true);
       desktop.removeEventListener("change", remind);
     }
 
@@ -56,13 +56,11 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
     }
 
     function remind() {
-      if (elapsed < (desktop.matches ? 10 : 12) || document.visibilityState !== "visible") return;
-      if (desktop.matches && document.querySelector("dialog[open]")) return;
+      if (desktop.matches || !elapsed || document.visibilityState !== "visible") return;
       stopListening();
       clearTimeout(mobileTimer);
       if (launcher.current?.hidden) return;
-      moveFocus.current = desktop.matches && document.activeElement === launcher.current;
-      setReminding(desktop.matches ? "notice" : "nudge");
+      setReminding(true);
       if (sound?.state === "running") {
         playChime(sound);
         closeTimer = window.setTimeout(closeSound, 400);
@@ -74,19 +72,13 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
     document.addEventListener("pointerup", prepareSound);
     document.addEventListener("keydown", prepareSound);
     document.addEventListener("visibilitychange", remind);
-    document.addEventListener("close", remind, true);
     desktop.addEventListener("change", remind);
-    const timer = window.setTimeout(() => {
-      elapsed = 10;
-      remind();
-    }, 10000);
     const mobileTimer = window.setTimeout(() => {
-      elapsed = 12;
+      elapsed = true;
       remind();
     }, 12000);
 
     return () => {
-      clearTimeout(timer);
       clearTimeout(mobileTimer);
       clearTimeout(closeTimer);
       stopListening();
@@ -94,6 +86,6 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
     };
   }, [launcher, openedOnce]);
 
-  const clearReminder = useCallback(() => setReminding(null), []);
-  return [reminding, clearReminder, moveFocus] as const;
+  const clearReminder = useCallback(() => setReminding(false), []);
+  return [reminding, clearReminder] as const;
 }
