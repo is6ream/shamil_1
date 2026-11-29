@@ -5,7 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 
 import { LocationPin, MenuIcon, UserIcon } from "@/components/icons/Icons";
-import { NAV_ITEMS } from "@/lib/content";
+import { NAV_ITEMS, SECTION_IDS } from "@/lib/content";
 import { useActiveSection } from "@/lib/hooks/useActiveSection";
 import { ORGANIZATION, toTelHref } from "@/lib/organization";
 import { scrollToSection, sectionHref } from "@/lib/scroll-to-section";
@@ -16,6 +16,7 @@ import styles from "./SiteHeader.module.css";
 
 const MENU_ID = "mobile-menu";
 const NAV_IDS = NAV_ITEMS.map((item) => item.id);
+const LANDING_NAV_IDS = [SECTION_IDS.hero, ...NAV_IDS];
 
 /**
  * Вход жертвователя. Скрытая версия ссылки выпадает из Tab-порядка.
@@ -51,7 +52,8 @@ interface Props {
 export function SiteHeader({ phone = ORGANIZATION.phone, landing = false }: Props = {}) {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const activeId = useActiveSection(NAV_IDS);
+  const activeSection = useActiveSection(landing ? LANDING_NAV_IDS : NAV_IDS);
+  const activeId = landing && (activeSection === null || activeSection === SECTION_IDS.hero) ? NAV_IDS[0] : activeSection;
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false);

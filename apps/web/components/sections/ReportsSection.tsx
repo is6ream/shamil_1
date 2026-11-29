@@ -12,7 +12,7 @@ interface Props {
 
 export function ReportsSection({ feed }: Props) {
   return (
-    <section aria-labelledby="recent-donations-heading">
+    <section className={styles.recent} aria-labelledby="recent-donations-heading">
       <div className={styles.titleRow}>
         <h2 className={styles.title} id="recent-donations-heading">{FEED.title}</h2>
         <Link className={styles.titleLink} href={PAGES.reports.href} prefetch={false}>
@@ -20,9 +20,9 @@ export function ReportsSection({ feed }: Props) {
         </Link>
       </div>
       {feed.items.length === 0 ? (
-        <p>В ленте пока нет записей.</p>
+        <p className={styles.emptyFeed}>В ленте пока нет записей.</p>
       ) : (
-        <DonationsFeed initialPage={feed} />
+        <DonationsFeed initialPage={feed} className={styles.homeFeed} />
       )}
     </section>
   );

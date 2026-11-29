@@ -43,7 +43,8 @@ export function scrollToSection(id: string): boolean {
     return false;
   }
 
-  target.dispatchEvent(new Event(REVEAL_SECTION_EVENT));
+  // A floating panel handles reveal and focus without scrolling the page.
+  if (!target.dispatchEvent(new Event(REVEAL_SECTION_EVENT, { cancelable: true }))) return true;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

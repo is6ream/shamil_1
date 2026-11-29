@@ -1,5 +1,5 @@
 import { StageCard } from "@/components/goal/StageCard";
-import type { HeroContent } from "@/lib/api/site-content";
+import type { HeroContent, PublicVideo } from "@/lib/api/site-content";
 import type { Campaign } from "@/lib/api/types";
 import type { ActiveGoal } from "@/lib/goal-progress";
 import { HERO } from "@/lib/content";
@@ -12,9 +12,10 @@ interface Props {
   readonly campaign: Campaign | null;
   readonly hero?: HeroContent;
   readonly goal?: ActiveGoal | null;
+  readonly video: PublicVideo | null;
 }
 
-export function HeroIntro({ campaign, hero = HERO, goal = null }: Props) {
+export function HeroIntro({ campaign, hero = HERO, goal = null, video }: Props) {
   const title = hero.title.split("«Шамиль»");
 
   return (
@@ -35,7 +36,7 @@ export function HeroIntro({ campaign, hero = HERO, goal = null }: Props) {
         </p>
       </div>
 
-      <InterviewPreview />
+      <InterviewPreview video={video} />
       <CollectedSummary campaign={campaign} />
       {goal === null ? null : <StageCard goal={goal} className={styles.goal} compactOnMobile />}
     </div>

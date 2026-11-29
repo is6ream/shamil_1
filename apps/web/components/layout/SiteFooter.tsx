@@ -16,11 +16,14 @@ const INFO_LINKS = [PAGES.privacy, PAGES.offer, PAGES.cookie, PAGES.reports, { h
  * lib/organization.ts с TODO(заказчик): строка с `null` не выводится,
  * плейсхолдеры макета в квадратных скобках на сайт не попадают.
  */
-export function SiteFooter({ contacts = ORGANIZATION }: { readonly contacts?: ContactsContent } = {}) {
+export function SiteFooter({
+  contacts = ORGANIZATION,
+  className,
+}: { readonly contacts?: ContactsContent; readonly className?: string } = {}) {
   const { phone, mosqueAddress, telegramChannel } = contacts;
 
   return (
-    <footer className={styles.footer} id={SECTION_IDS.contacts}>
+    <footer className={[styles.footer, className].filter(Boolean).join(" ")} id={SECTION_IDS.contacts}>
       <div className={styles.inner}>
         <div className={styles.columns}>
           <div className={styles.brand}>

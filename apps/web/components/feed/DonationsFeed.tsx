@@ -18,6 +18,7 @@ import styles from "./DonationsFeed.module.css";
 
 interface Props {
   readonly initialPage: FeedPage;
+  readonly className?: string;
   /** «Показать ещё» — на странице отчётов; на главной ровно шесть строк. */
   readonly canLoadMore?: boolean;
 }
@@ -45,7 +46,7 @@ function whenOf(item: FeedItem, now: number | null): string {
  * Пагинацию на 2388 страниц, как у референса, не копируем: «Показать ещё»
  * и keyset-курсор. Первая страница приходит с сервера.
  */
-export function DonationsFeed({ initialPage, canLoadMore = false }: Props) {
+export function DonationsFeed({ initialPage, canLoadMore = false, className }: Props) {
   const [items, setItems] = useState<readonly FeedItem[]>(initialPage.items);
   const [cursor, setCursor] = useState<string | null>(initialPage.nextCursor);
   const [isLoading, setLoading] = useState(false);
@@ -81,7 +82,7 @@ export function DonationsFeed({ initialPage, canLoadMore = false }: Props) {
 
   return (
     <>
-      <ul className={styles.list}>
+      <ul className={className ? `${styles.list} ${className}` : styles.list}>
         {items.map((item) => (
           <li className={styles.row} key={item.id}>
             <div>

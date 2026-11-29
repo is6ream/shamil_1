@@ -12,19 +12,6 @@ import styles from "./SharePanel.module.css";
 export function SharePanel() {
   return (
     <div className={`${styles.panel} on-dark`}>
-      <svg className={styles.ornament} viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <rect x="40" y="40" width="120" height="120" stroke="currentColor" />
-        <rect
-          x="40"
-          y="40"
-          width="120"
-          height="120"
-          stroke="currentColor"
-          transform="rotate(45 100 100)"
-        />
-        <circle cx="100" cy="100" r="28" stroke="currentColor" />
-      </svg>
-
       <div className={styles.text}>
         <blockquote className={styles.quote}>
           <p>{SHARE.quote}</p>

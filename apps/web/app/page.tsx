@@ -1,6 +1,7 @@
+import { ConstructionGallery } from "@/components/build/ConstructionGallery";
+import { ConstructionSketch } from "@/components/build/ConstructionSketch";
 import { ConstructionTimeline } from "@/components/build/ConstructionTimeline";
-import { DonationWidget } from "@/components/donation/DonationWidget";
-import { MobileDonateBar } from "@/components/donation/MobileDonateBar";
+import { DonationDock } from "@/components/donation/DonationDock";
 import { HeroIntro } from "@/components/hero/HeroIntro";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -21,14 +22,13 @@ import { FALLBACK_CONTENT, getConstruction, getSiteContent, getVideos } from "@/
 import { FIXTURE_CONSTRUCTION } from "@/lib/api/showcase.fixtures";
 import type { FeedPage } from "@/lib/api/types";
 import { withFallback } from "@/lib/api/with-fallback";
-import { SECTION_IDS } from "@/lib/content";
+import { CONSTRUCTION, SECTION_IDS } from "@/lib/content";
 
 import styles from "./page.module.css";
 
 // Лента обновляется при открытии страницы, интервалы кеширования остальных данных задаёт API-слой.
 export const revalidate = 0;
 
-const HERO_ID = "home-hero";
 const EMPTY_FEED: FeedPage = { items: [], nextCursor: null };
 
 export default async function HomePage() {
@@ -49,29 +49,34 @@ export default async function HomePage() {
 
       <main className={styles.page}>
         <div className={styles.heroBackdrop} aria-hidden="true" />
-        <div className={styles.hero} id={HERO_ID}>
+        <div className={styles.hero} id={SECTION_IDS.hero}>
           <div className={`${styles.wrap} ${styles.head} on-dark`}>
-            <HeroIntro campaign={campaign} hero={content.hero} goal={activeGoal} />
+            <HeroIntro campaign={campaign} hero={content.hero} goal={activeGoal} video={videos[0] ?? null} />
           </div>
         </div>
 
-        <aside className={styles.donationRail} id={SECTION_IDS.donate} aria-label="Форма пожертвования">
-          <div className={styles.donationPanel}>
-            <DonationWidget regions={regions} />
-          </div>
-        </aside>
-
         <div className={styles.sections}>
-          <section className={styles.construction} id={SECTION_IDS.construction}>
+          <section className={styles.construction} id={SECTION_IDS.construction} aria-labelledby="sketch-section-title">
             <div className={styles.wrap}>
-              <ConstructionTimeline timeline={construction} gallery={gallery} video={videos[0] ?? null} />
+              <h2 className={styles.sectionTitle} id="sketch-section-title">{CONSTRUCTION.title}</h2>
+              <p className={styles.lede}>Выберите этап и посмотрите, как меняется облик будущей мечети.</p>
+              <ConstructionSketch />
             </div>
           </section>
 
-          <div className={styles.band}><div className={styles.wrap}><HadithBand /></div></div>
+          <div className={styles.gallery} id="foto-so-stroyki">
+            <div className={styles.wrap}><ConstructionGallery gallery={gallery} /></div>
+          </div>
+          <div className={styles.status} id="status-rabot">
+            <div className={styles.wrap}><ConstructionTimeline timeline={construction} /></div>
+          </div>
+
+          <div className={`${styles.ornamental} ${styles.hadith}`}>
+            <div className={styles.wrap}><HadithBand /></div>
+          </div>
 
           <div className={styles.routeReports}>
-            <div className={styles.wrap}>
+            <div className={`${styles.wrap} ${styles.routeReportsGrid}`}>
               <ConstructionLocation />
               <div className={styles.reports} id={SECTION_IDS.reports}>
                 <ReportsSection feed={feed} />
@@ -79,8 +84,8 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className={`${styles.wrap} ${styles.share}`} id={SECTION_IDS.share}>
-            <SharePanel />
+          <div className={`${styles.ornamental} ${styles.share}`} id={SECTION_IDS.share}>
+            <div className={styles.wrap}><SharePanel /></div>
           </div>
 
           <section className={styles.requisites} id={SECTION_IDS.requisites}>
@@ -89,8 +94,8 @@ export default async function HomePage() {
         </div>
       </main>
 
-      <SiteFooter contacts={content.contacts} />
-      <MobileDonateBar campaign={campaign} heroId={HERO_ID} />
+      <SiteFooter contacts={content.contacts} className={styles.footerTheme} />
+      <DonationDock regions={regions} />
     </>
   );
 }

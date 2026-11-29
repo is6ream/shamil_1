@@ -281,3 +281,32 @@
     transition: none;
   }
 }
+
+@media (min-width: 1024px) {
+  .compactOnMobile { gap: 9px; padding: 15px 18px; border-radius: 16px; }
+  .compactOnMobile .title { font-size: 21px; }
+  .compactOnMobile .headline { font-size: 20px; }
+  .compactOnMobile .subline { font-size: 12px; }
+  .compactOnMobile .actions { gap: 4px; }
+  .compactOnMobile .actions button { min-height: 37px; height: 37px; padding-inline: 6px; font-size: 12px; }
+  .compactOnMobile .other { margin-left: 0; }
+  .compactOnMobile .note { font-size: 11px; }
+  @container stage (max-width: 600px) {
+    .compactOnMobile .actions {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(130px, 1.45fr);
+    }
+  }
+}
+@media (min-width: 901px) {
+  .compactOnMobile .chip { background: #fffdf8; box-shadow: inset 0 0 0 1px #d9c8ad; }
+  .compactOnMobile .chip:hover:not(:disabled) { background: #faf0e1; }
+  .compactOnMobile .chip:active:not(:disabled) { background: #f1e3cd; }
+
+  .compactOnMobile .other {
+    --grad-cta: var(--checkout-cta-bg);
+    --cta-hover: var(--checkout-cta-hover);
+    --cta-active: var(--checkout-cta-active);
+    --cta-text: var(--checkout-cta-text);
+    --cta-border: var(--checkout-cta-border);
+  }
+}

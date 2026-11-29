@@ -14,6 +14,7 @@
 
 /** Якоря секций: шапка, мобильное меню и аккордеон ссылаются на них. */
 export const SECTION_IDS = {
+  hero: "home-hero",
   donate: "donate",
   about: "o-proekte",
   construction: "hod-stroitelstva",

@@ -41,3 +41,14 @@
     font-size: 24px;
   }
 }
+
+.recent { padding: 0; }
+.emptyFeed { margin: 0; padding: 16px 24px; }
+
+@media (min-width: 768px) {
+  .recent :is(.homeFeed, .emptyFeed) {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+  }
+}

@@ -9,7 +9,6 @@ import styles from "./HadithBand.module.css";
 export function HadithBand() {
   return (
     <section className={`${styles.band} on-dark`} aria-label="Хадис о строительстве мечети">
-      <div className={styles.frame} aria-hidden="true" />
       <div className={styles.inner}>
         <Image
           className={styles.illustration}

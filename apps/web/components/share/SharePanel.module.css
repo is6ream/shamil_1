@@ -3,27 +3,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 80px);
-  overflow: hidden;
-  padding: clamp(36px, 5vw, 72px);
-  border: 1px solid var(--ornament-border);
-  border-radius: var(--r-panel);
-  background: var(--panel-glow), var(--grad-panel);
-}
-
-.panel > :not(.ornament) {
-  position: relative;
-}
-
-.ornament {
-  position: absolute;
-  top: -40px;
-  right: -10px;
-  width: 280px;
-  height: 280px;
-  color: var(--white);
-  opacity: 0.15;
-  pointer-events: none;
+  gap: 28px;
 }
 
 .quote {
@@ -33,7 +13,7 @@
 .quote p {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-share-quote);
+  font-size: clamp(20px, 2.15vw, 29px);
   font-weight: 700;
   line-height: 1.25;
   color: var(--text-strong);
@@ -48,23 +28,8 @@
   color: var(--text-soft);
 }
 
-@container (width < 850px) {
+@container (width < 680px) {
   .panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-8);
   }
 }
-
-@media (max-width: 767px) {
-  .panel {
-    padding: 36px 24px;
-    border-radius: var(--r-card);
-  }
-
-  .ornament {
-    width: 180px;
-    height: 180px;
-  }
-}
-
-.panel::after { content: ""; position: absolute; inset: 8px; border: 1px solid var(--ornament-border); border-radius: calc(var(--r-panel) - 8px); opacity: .5; pointer-events: none; }

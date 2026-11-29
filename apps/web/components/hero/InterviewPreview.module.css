@@ -17,6 +17,12 @@
 .preview:hover,
 .close:hover { background: #193952; }
 
+@media (min-width: 901px) {
+  .preview { background: #142f45; border-color: #4c6376; }
+  .preview:hover { background: #20435f; }
+  .preview:active { background: #0c2e4b; }
+}
+
 .thumbnail {
   position: relative;
   display: grid;
@@ -65,6 +71,10 @@
   border-radius: 16px;
 }
 
+.dialog[data-video="true"] { width: min(calc(100% - 32px), 820px); }
+.dialog[data-video="true"] h2 { padding-inline-end: 36px; }
+.player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
 .dialog::backdrop { background: rgb(0 18 34 / 75%); }
 .dialog h2 { margin: 12px 0 8px; color: inherit; font-size: clamp(21px, 5vw, 29px); }
 .dialog p { margin: 0; }
@@ -96,3 +106,7 @@
 }
 
 .preview:focus-visible, .close:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .preview { grid-template-columns: 105px minmax(0, 1fr) 16px; margin-block: 14px; }
+}

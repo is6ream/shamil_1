@@ -67,7 +67,7 @@ export function ConstructionSketch() {
             <ConstructionScene landscaped={final} />
           </div>
         ) : (
-          <div className={styles.mosqueArt} data-stage={stage} aria-hidden="true">
+          <div className={`${styles.art} ${styles.mosqueArt}`} data-stage={stage} aria-hidden="true">
             <div className={styles.mosqueScene}>
               <Image className={styles.blueprint} src={MODEL} alt="" fill sizes="(max-width: 730px) 340px, 660px" />
               {MOSQUE_LAYERS.map((layer) => (
@@ -85,7 +85,7 @@ export function ConstructionSketch() {
             </div>
           </div>
         )}
-        <figcaption className={styles.caption} data-complex={showComplex} aria-live="polite" aria-atomic="true">
+        <figcaption className={styles.caption} aria-live="polite" aria-atomic="true">
           <strong>{STEPS[stage].title}</strong>
           <span>{STEPS[stage].description}</span>
         </figcaption>
@@ -113,8 +113,8 @@ export function ConstructionSketch() {
             Следующий этап <ArrowRightIcon />
           </button>
           <div ref={donateAction} className={styles.finalActions} hidden={!final}>
-            <DonateLink>Сделать садака</DonateLink>
             <button className="btn btn-ghost" type="button" onClick={reset}>Начать сначала</button>
+            <DonateLink>Сделать садака</DonateLink>
           </div>
         </div>
       </div>

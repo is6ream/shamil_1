@@ -109,3 +109,8 @@
     display: block;
   }
 }
+
+@media (min-width: 1024px) {
+  .summary { padding-top: 13px; }
+  .collected { font-size: 34px; }
+}

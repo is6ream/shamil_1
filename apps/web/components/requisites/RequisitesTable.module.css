@@ -62,6 +62,10 @@
   color: var(--accent);
 }
 
+@media (min-width: 901px) {
+  .copy[data-copied] { background: #f4eddf; }
+}
+
 @media (max-width: 767px) {
   .table {
     padding: var(--sp-1) var(--sp-4);

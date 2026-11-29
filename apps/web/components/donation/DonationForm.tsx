@@ -36,6 +36,7 @@ import { PaymentMethods } from "./PaymentMethods";
 import { useDonationForm } from "./useDonationForm";
 
 interface Props {
+  readonly headerAction?: ReactNode;
   readonly donorReady?: boolean;
   readonly consentRevision?: number;
   readonly donorAccess?: ReactNode;
@@ -53,6 +54,7 @@ const CONSENT_ERROR_ID = `${CONSENT_ID}-error`;
 
 export function DonationForm({
   regions,
+  headerAction,
   initialRegionSlug,
   capabilities = PREVIEW_CAPABILITIES,
   submitDonation,
@@ -144,7 +146,7 @@ export function DonationForm({
 
   return (
     <div className={styles.card} data-donation-mode={state.donationType} ref={cardRef}>
-      <div className={styles.header}>
+      <div className={styles.header} data-donation-drag-handle={headerAction ? "" : undefined}>
         <div>
           <h2 className={styles.title}>{DONATION_FORM.title}</h2>
           <p className={styles.subtitle}>Ваш вклад — это шаг к доброму делу</p>
@@ -157,6 +159,7 @@ export function DonationForm({
           height={61}
           unoptimized
         />
+        {headerAction}
       </div>
 
       <form className={styles.form} onSubmit={event => void form.submit(event)} noValidate>
@@ -209,6 +212,7 @@ export function DonationForm({
                 className={styles.customAmount}
                 type="button"
                 aria-controls={AMOUNT_ID}
+                aria-expanded={showAmountInput}
                 onClick={() => {
                   setCustomOpen(true);
                   focusAmount();

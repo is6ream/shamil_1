@@ -1,15 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { ArrowRightIcon, CloseIcon, PlayIcon } from "@/components/icons/Icons";
 
+import type { PublicVideo } from "@/lib/api/site-content";
+
 import styles from "./InterviewPreview.module.css";
 
-export function InterviewPreview() {
+export function InterviewPreview({ video }: { readonly video: PublicVideo | null }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const title = video === null ? "Интервью с имамом мечети" : video.title ?? "Видео о проекте";
 
   return (
     <>
@@ -20,16 +24,19 @@ export function InterviewPreview() {
         className={styles.preview}
         aria-haspopup="dialog"
         aria-controls="interview-announcement"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          dialog.current?.showModal();
+          setOpen(true);
+        }}
       >
         <span className={styles.thumbnail} aria-hidden="true">
-          <Image src="/landing/interview.webp" alt="" fill sizes="132px" />
+          <Image src={video?.poster?.urls.md ?? "/landing/interview.webp"} alt="" fill sizes="132px" />
           <span className={`action-gold ${styles.play}`}><PlayIcon /></span>
         </span>
         <span className={styles.copy}>
-          <span className={styles.soon}>Скоро</span>
+          {video === null && <span className={styles.soon}>Скоро</span>}
           <strong>Видео о проекте</strong>
-          <span className={styles.subtitle}>Интервью с имамом мечети</span>
+          <span className={styles.subtitle}>{title}</span>
         </span>
         <ArrowRightIcon />
       </button>
@@ -38,18 +45,33 @@ export function InterviewPreview() {
         ref={dialog}
         id="interview-announcement"
         className={styles.dialog}
+        data-video={video !== null}
         aria-labelledby="interview-title"
-        aria-describedby="interview-description"
-        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        aria-describedby={video === null ? "interview-description" : undefined}
+        onClose={() => {
+          setOpen(false);
+          trigger.current?.focus({ preventScroll: true });
+        }}
       >
         <form method="dialog">
-          <button type="submit" className={`action-gold ${styles.close}`} aria-label="Закрыть анонс">
+          <button type="submit" className={`action-gold ${styles.close}`} aria-label="Закрыть">
             <CloseIcon />
           </button>
         </form>
-        <p className={styles.soon}>Скоро</p>
-        <h2 id="interview-title">Интервью с имамом мечети</h2>
-        <p id="interview-description">Имам расскажет о проекте мечети «Шамиль» и её роли в жизни махалли.</p>
+        {video === null && <p className={styles.soon}>Скоро</p>}
+        <h2 id="interview-title">{title}</h2>
+        {video === null ? (
+          <p id="interview-description">Имам расскажет о проекте мечети «Шамиль» и её роли в жизни махалли.</p>
+        ) : open && (
+          <iframe
+            className={styles.player}
+            src={`${video.embedUrl}${video.embedUrl.includes("?") ? "&" : "?"}autoplay=1`}
+            title={title}
+            sandbox="allow-scripts allow-same-origin allow-presentation"
+            allow="autoplay; fullscreen; encrypted-media"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        )}
       </dialog>
     </>
   );

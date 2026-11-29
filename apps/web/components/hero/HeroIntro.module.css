@@ -78,3 +78,9 @@
   .desktopOnly { display: none; }
   .mobileOnly { display: inline; }
 }
+
+@media (min-width: 1024px) {
+  .badge { margin-bottom: 10px; }
+  .title { font-size: clamp(36px, 3.3vw, 49px); }
+  .lede { margin-block: 12px; font-size: 15px; line-height: 1.45; }
+}

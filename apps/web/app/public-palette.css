@@ -40,11 +40,16 @@
   --accent-hover: var(--night);
   --on-accent: var(--paper);
   --focus: var(--gold-text);
-  --cta-bg: linear-gradient(180deg, #d9ac70 0%, #a36a2d 100%);
-  --cta-border: #b98048;
-  --cta-hover: linear-gradient(180deg, #e0b77e 0%, #a87339 100%);
-  --cta-active: linear-gradient(180deg, #ca9b60 0%, #a36a2d 100%);
-  --cta-text: #080402;
+  --checkout-cta-bg: linear-gradient(180deg, #d9ac70 0%, #a36a2d 100%);
+  --checkout-cta-border: #b98048;
+  --checkout-cta-hover: linear-gradient(180deg, #e0b77e 0%, #a87339 100%);
+  --checkout-cta-active: linear-gradient(180deg, #ca9b60 0%, #a36a2d 100%);
+  --checkout-cta-text: #080402;
+  --cta-bg: var(--checkout-cta-bg);
+  --cta-border: var(--checkout-cta-border);
+  --cta-hover: var(--checkout-cta-hover);
+  --cta-active: var(--checkout-cta-active);
+  --cta-text: var(--checkout-cta-text);
   --cta-disabled: linear-gradient(180deg, #e1caa8 0%, #c8ad88 100%);
   --cta-disabled-text: #51412f;
   --band-bg: var(--night-soft);
@@ -115,3 +120,13 @@
 :root:not(:has([data-admin-theme])) :is(.input, .pay):hover { border-color: var(--accent); }
 :root:not(:has([data-admin-theme])) .input[aria-invalid="true"] { border-color: var(--danger); }
 :root:not(:has([data-admin-theme])) .vcard { border-radius: var(--r-card); }
+/* The desktop landing page uses the lighter gold from its approved artwork. */
+@media (min-width: 901px) {
+  :root:not(:has([data-admin-theme])) {
+    --landing-cta-bg: linear-gradient(156deg, #f4d6a7, #d4a166);
+    --landing-cta-hover: linear-gradient(156deg, #fae1b8, #dfae73);
+    --landing-cta-active: linear-gradient(156deg, #eac995, #ca9259);
+    --landing-cta-text: #291a0d;
+    --landing-cta-border: #a77b48;
+  }
+}

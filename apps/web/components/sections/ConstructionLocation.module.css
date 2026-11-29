@@ -21,7 +21,7 @@
 .map img {
   display: block;
   width: 100%;
-  height: clamp(190px, 23vw, 300px);
+  height: clamp(180px, 21vw, 250px);
   object-fit: cover;
 }
 
@@ -47,3 +47,13 @@
 }
 
 .details p { margin: 3px 0 0; color: var(--ink-soft); }
+
+@media (min-width: 768px) {
+  .card {
+    display: grid;
+    grid-template-rows: minmax(210px, 1fr) auto;
+    border-radius: 20px;
+  }
+
+  .map img { position: absolute; inset: 0; height: 100%; }
+}

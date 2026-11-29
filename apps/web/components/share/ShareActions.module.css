@@ -48,3 +48,9 @@
 .link:hover {
   color: var(--text-strong);
 }
+
+@media (min-width: 901px) {
+  :global(.on-dark) .link { color: #f6dcae; }
+  :global(.on-dark) .link:hover { color: var(--on-dark); }
+  :global(.on-dark) .link:active { color: #f0d19b; }
+}

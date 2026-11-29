@@ -93,12 +93,15 @@ async function ymCalls(page) {
 }
 
 async function decide(page, name) {
-  const button = page.getByRole('button', { name, exact: true });
-  // The mobile banner intentionally hides while the donation form is visible.
-  if ((page.viewportSize()?.width ?? 1440) < 768) {
-    await page.locator('footer').scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name, exact: true }).click();
+}
+
+async function openDonation(page) {
+  const panel = page.locator("#donate");
+  if (!(await panel.isVisible())) {
+    await page.getByRole("button", { name: /^Пожертвовать На строительство мечети$/ }).click();
   }
-  await button.click();
+  await panel.waitFor();
 }
 
 async function goals(page) {
@@ -125,7 +128,7 @@ async function spaPush(page, path) {
 }
 
 async function donate500(page) {
-  await page.locator("#donate").scrollIntoViewIfNeeded();
+  await openDonation(page);
   await page.locator("#donation-consent").check({ force: true });
   await page.getByRole("radio", { name: /^500\s₽$/ }).check({ force: true });
   await page.locator("#donate form button[type=submit]").click();
@@ -139,7 +142,7 @@ describe("Метрика и UTM", () => {
         await page.goto(`${SITE}/${UTM_QUERY}&yclid=5207465128348827647`);
         await decide(page, decision);
         if (decision === 'Принять') await page.waitForFunction(() => Array.isArray(window.__ymCalls));
-        await page.locator('#donate').scrollIntoViewIfNeeded();
+        await openDonation(page);
         await page.screenshot({ path: `../../../qa-${viewport.width}-${decision === 'Принять' ? 'granted' : 'denied'}.png` });
         await donate500(page);
         await page.waitForTimeout(300);
@@ -190,7 +193,8 @@ describe("Метрика и UTM", () => {
     // Act: заход по ссылке кампании, согласие, переход по сайту и обратно
     await page.goto(`${SITE}/${UTM_QUERY}`);
     await page.getByRole("button", { name: "Принять" }).click();
-    // Форма на первом экране видна ещё до «Принять» — показ уходит сразу после согласия.
+    await openDonation(page);
+    // Показ формы регистрируется после раскрытия.
     await page.waitForFunction(() =>
       Array.isArray(window.__ymCalls) && window.__ymCalls.some((call) => call[2] === "donate_form_view"),
     );
@@ -217,7 +221,7 @@ describe("Метрика и UTM", () => {
       assert.ok(reached.includes(goal), `нет цели ${goal}: ${reached.join(", ")}`);
     }
 
-    // donate_form_view ушла на первой загрузке главной; повторный показ в том же визите — не цель.
+    // donate_form_view ушла при первом раскрытии; повторный показ в том же визите — не цель.
     assert.ok(!reached.includes("donate_form_view"), "donate_form_view — один раз за визит");
 
     assert.ok(!reached.includes("donation_paid"), "оплату считает только сервер");
@@ -262,7 +266,7 @@ describe("Метрика и UTM", () => {
 
     // Act: выбор суммы до ответа на баннер
     await page.goto(`${SITE}/`);
-    await page.locator("#donate").scrollIntoViewIfNeeded();
+    await openDonation(page);
     await page.locator("#donation-consent").check({ force: true });
     await page.getByRole("radio", { name: /^500\s₽$/ }).check({ force: true });
     await page.waitForTimeout(500);
@@ -329,19 +333,19 @@ describe("Метрика и UTM", () => {
 
       // Act
       await page.goto(`${SITE}/`);
-      await page.locator("#donate").scrollIntoViewIfNeeded();
+      await openDonation(page);
       if (viewport.width < 1024) {
         // Wait for the visibility observer before interacting with the form.
         await page.getByRole("region", { name: "Согласие на cookie" }).waitFor({ state: "hidden" });
       }
       await page.locator("#donation-consent").check();
-      await page.locator("#donate").evaluate((node) => node.scrollIntoView({ block: "start" }));
       await page.waitForTimeout(400);
 
       // Assert: карточка формы не выше экрана
       const card = await page.locator("#donate > *").first().boundingBox();
 
       assert.ok(card !== null);
+      assert.ok(card.y >= 0 && card.y + card.height <= viewport.height, "форма помещается в окно");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow");
 
       // Assert: баннер (если виден) не пересекается с формой

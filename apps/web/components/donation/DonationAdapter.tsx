@@ -1,7 +1,7 @@
 "use client";
 
 import { metrika } from "@/lib/analytics/metrika";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { donorRequest, DonorRequestError } from "@/lib/donor-client";
 import access from "./DonorEmailAccess.module.css";
 import { DonorEmailAccess } from "./DonorEmailAccess";
@@ -43,7 +43,7 @@ function bodyFor(data: DonationSubmission, clientId: string | null) {
   }, data.amountKopecks, readStoredAttribution(clientId));
 }
 
-export function DonationAdapter({ regions }: { regions: readonly Region[] }) {
+export function DonationAdapter({ regions, headerAction }: { regions: readonly Region[]; headerAction?: ReactNode }) {
   const [capabilities, setCapabilities] = useState(initialCapabilities);
   const [signedIn, setSignedIn] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -105,7 +105,7 @@ export function DonationAdapter({ regions }: { regions: readonly Region[] }) {
   }
 
   return <>
-    <DonationForm regions={regions} capabilities={capabilities} submitDonation={submit} donorReady={signedIn && conditionsReady} consentRevision={consentRevision}
+    <DonationForm regions={regions} headerAction={headerAction} capabilities={capabilities} submitDonation={submit} donorReady={signedIn && conditionsReady} consentRevision={consentRevision}
       donorAccess={sessionBusy ? <p role="status">Проверяем вход…</p> : signedIn ? <p role="status">{capabilities.recurring ? "Email подтверждён. Проверьте условия и подтвердите отдельное согласие." : "Email подтверждён. Личный кабинет доступен; оформление автоплатежей пока отключено."}</p> : <>
         <button type="button" className={`action-gold ${access.toggle}`} aria-expanded={authOpen} aria-controls="donation-email-access" onClick={() => setAuthOpen(!authOpen)}>{authOpen ? "Закрыть вход" : "Войти по email"}</button>
         <div id="donation-email-access" hidden={!authOpen}><DonorEmailAccess embedded onVerified={async () => {
