@@ -30,15 +30,12 @@ export function HeroIntro({ campaign, hero = HERO, goal = null, video }: Props) 
           {title.length === 2 ? <>{title[0]}<em>«Шамиль»</em>{title[1]}</> : hero.title}
         </h1>
 
-        <p className={styles.lede}>
-          <span className={styles.desktopOnly}>{hero.lede}</span>
-          <span className={styles.mobileOnly}>{hero.ledeShort}</span>
-        </p>
+        <p className={styles.lede}>{hero.lede}</p>
       </div>
 
       <InterviewPreview video={video} />
       <CollectedSummary campaign={campaign} />
-      {goal === null ? null : <StageCard goal={goal} className={styles.goal} compactOnMobile />}
+      {goal === null ? null : <StageCard goal={goal} className={styles.goal} landing />}
     </div>
   );
 }

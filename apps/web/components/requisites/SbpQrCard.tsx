@@ -22,9 +22,10 @@ interface Props {
    * светло-серая, иначе белая сливалась бы с фоном.
    */
   readonly onWhite?: boolean;
+  readonly instructions?: string;
 }
 
-export function SbpQrCard({ onWhite = false }: Props) {
+export function SbpQrCard({ onWhite = false, instructions }: Props) {
   return (
     <section className={`${styles.card} ${onWhite ? styles.onWhite : ""}`} aria-labelledby="sbp-qr-title">
       <div className={styles.qrWrap}>
@@ -44,8 +45,12 @@ export function SbpQrCard({ onWhite = false }: Props) {
           {SBP_QR.title}
         </h3>
         <p className={styles.text}>
-          <span className={styles.desktopOnly}>{SBP_QR.textDesktop}</span>
-          <span className={styles.mobileOnly}>{SBP_QR.textMobile}</span>
+          {instructions ?? (
+            <>
+              <span className={styles.desktopOnly}>{SBP_QR.textDesktop}</span>
+              <span className={styles.mobileOnly}>{SBP_QR.textMobile}</span>
+            </>
+          )}
         </p>
         <a
           className={`btn btn-primary ${styles.button}`}

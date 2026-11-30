@@ -56,6 +56,14 @@ export default async function HomePage() {
         </div>
 
         <div className={styles.sections}>
+          <div className={`${styles.ornamental} ${styles.hadith}`}>
+            <div className={styles.wrap}><HadithBand /></div>
+          </div>
+
+          <div className={styles.status} id="status-rabot">
+            <div className={styles.wrap}><ConstructionTimeline timeline={construction} /></div>
+          </div>
+
           <section className={styles.construction} id={SECTION_IDS.construction} aria-labelledby="sketch-section-title">
             <div className={styles.wrap}>
               <h2 className={styles.sectionTitle} id="sketch-section-title">{CONSTRUCTION.title}</h2>
@@ -67,14 +75,6 @@ export default async function HomePage() {
           <div className={styles.gallery} id="foto-so-stroyki">
             <div className={styles.wrap}><ConstructionGallery gallery={gallery} /></div>
           </div>
-          <div className={styles.status} id="status-rabot">
-            <div className={styles.wrap}><ConstructionTimeline timeline={construction} /></div>
-          </div>
-
-          <div className={`${styles.ornamental} ${styles.hadith}`}>
-            <div className={styles.wrap}><HadithBand /></div>
-          </div>
-
           <div className={styles.routeReports}>
             <div className={`${styles.wrap} ${styles.routeReportsGrid}`}>
               <ConstructionLocation />

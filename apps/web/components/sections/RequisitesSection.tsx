@@ -1,6 +1,6 @@
 import { RequisitesTable } from "@/components/requisites/RequisitesTable";
 import { SbpQrCard } from "@/components/requisites/SbpQrCard";
-import { REQUISITES } from "@/lib/content";
+import { REQUISITES, SBP_QR } from "@/lib/content";
 import { BANK_DETAILS } from "@/lib/organization";
 import type { BankDetails } from "@/lib/organization";
 
@@ -11,7 +11,7 @@ export function RequisitesSection({ bank = BANK_DETAILS }: { readonly bank?: Ban
   return (
     <div>
       <h2 className={styles.title}>{REQUISITES.title}</h2>
-      <SbpQrCard onWhite />
+      <SbpQrCard onWhite instructions={SBP_QR.landingInstructions} />
       <RequisitesTable bank={bank} />
     </div>
   );

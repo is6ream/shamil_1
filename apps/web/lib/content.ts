@@ -15,6 +15,8 @@
 /** Якоря секций: шапка, мобильное меню и аккордеон ссылаются на них. */
 export const SECTION_IDS = {
   hero: "home-hero",
+  interview: "o-proekte",
+  stageAmounts: "home-stage-amounts",
   donate: "donate",
   about: "o-proekte",
   construction: "hod-stroitelstva",
@@ -219,6 +221,7 @@ export const SBP_QR = {
     "Наведите камеру телефона на код — откроется приложение вашего банка. " +
     "Сумму укажете сами.",
   textMobile: "Нажмите кнопку — откроется приложение вашего банка. Сумму укажете сами.",
+  landingInstructions: "Наведите камеру телефона на QR-код или нажмите кнопку, чтобы открыть приложение банка. Сумму укажете сами.",
   button: "Оплатить через СБП",
   note: "Система быстрых платежей · любой банк",
 } as const;

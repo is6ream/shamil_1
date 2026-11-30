@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { ArrowRightIcon, CloseIcon, PlayIcon } from "@/components/icons/Icons";
 
 import type { PublicVideo } from "@/lib/api/site-content";
+import { SECTION_IDS } from "@/lib/content";
 
 import styles from "./InterviewPreview.module.css";
 
@@ -19,7 +20,7 @@ export function InterviewPreview({ video }: { readonly video: PublicVideo | null
     <>
       <button
         ref={trigger}
-        id="o-proekte"
+        id={SECTION_IDS.interview}
         type="button"
         className={styles.preview}
         aria-haspopup="dialog"

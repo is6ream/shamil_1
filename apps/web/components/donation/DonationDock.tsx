@@ -7,6 +7,7 @@ import { HeartIcon } from "@/components/icons/Icons";
 import type { Region } from "@/lib/api/types";
 import { DONATION_DESKTOP_QUERY } from "@/lib/donation-request";
 import { SECTION_IDS } from "@/lib/content";
+import { useSectionVisible } from "@/lib/hooks/useSectionVisible";
 import { REVEAL_SECTION_EVENT } from "@/lib/scroll-to-section";
 
 import { DonationAdapter } from "./DonationAdapter";
@@ -39,6 +40,8 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
   const [open, setOpen] = useState(false);
   const [openedOnce, setOpenedOnce] = useState(false);
   const [position, setPosition] = useState<Position | null>(null);
+  const stageAmountsVisible = useSectionVisible(SECTION_IDS.stageAmounts, 0);
+  const interviewVisible = useSectionVisible(SECTION_IDS.interview, 0);
   const [reminding, clearReminder] = useDonationReminder(launcher, openedOnce);
 
   const expand = useCallback((source?: HTMLElement) => {
@@ -67,7 +70,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
     setOpen(false);
     cancelAnimationFrame(focusFrame.current);
     focusFrame.current = requestAnimationFrame(() => {
-      const target = window.matchMedia(DONATION_DESKTOP_QUERY).matches ? returnFocus.current : launcher.current;
+      const target = returnFocus.current;
       if (target?.isConnected) target.focus({ preventScroll: true });
       if (!target || document.activeElement !== target || target === document.body) {
         launcher.current?.focus({ preventScroll: true });
@@ -187,6 +190,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
         aria-expanded={open}
         aria-controls={SECTION_IDS.donate}
         data-visited={openedOnce}
+        data-hero-controls-visible={stageAmountsVisible || interviewVisible ? "" : undefined}
         data-reminding={reminding && !openedOnce ? "" : undefined}
         onAnimationEnd={clearReminder}
         onClick={(event) => expand(event.currentTarget)}

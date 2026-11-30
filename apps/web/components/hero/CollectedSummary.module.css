@@ -79,9 +79,6 @@
   font-weight: 700;
 }
 
-.mobileOnly {
-  display: none;
-}
 
 @media (max-width: 767px) {
   .summary {
@@ -95,18 +92,6 @@
 
   .collected, .goal {
     overflow-wrap: anywhere;
-  }
-
-  .desktopOnly {
-    display: none;
-  }
-
-  .mobileOnly {
-    display: inline;
-  }
-
-  p.mobileOnly {
-    display: block;
   }
 }
 

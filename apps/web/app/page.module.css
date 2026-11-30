@@ -8,6 +8,13 @@
 }
 
 :global(body):has(.page) {
+  --cta-bg: var(--landing-cta-bg);
+  --grad-cta: var(--cta-bg);
+  --cta-hover: var(--landing-cta-hover);
+  --cta-active: var(--landing-cta-active);
+  --cta-disabled: linear-gradient(156deg, #ecdbbf, #d9c19e);
+  --cta-text: var(--landing-cta-text);
+  --cta-border: var(--landing-cta-border);
   padding-bottom: 34px;
   background: radial-gradient(ellipse 72% 660px at 100% 31%, #eadbc44f, transparent 75%),
     radial-gradient(ellipse 60% 780px at 0% 70%, #e9d6b84d, transparent 80%),
@@ -60,7 +67,7 @@
 .construction { padding-block: 13px var(--section-space); }
 .gallery { padding-block: 27px 28px; }
 .status { padding-block: 24px 29px; }
-:is(.gallery, .status) > .wrap > section { padding: 0; }
+.gallery > .wrap > section { padding: 0; }
 .routeReports { padding-block: 32px; }
 .requisites { padding-block: var(--section-space); }
 .sectionTitle,
@@ -138,16 +145,6 @@
 }
 
 @media (min-width: 901px) {
-  :global(body):has(.page) {
-    --cta-bg: var(--landing-cta-bg);
-    --grad-cta: var(--cta-bg);
-    --cta-hover: var(--landing-cta-hover);
-    --cta-active: var(--landing-cta-active);
-    --cta-disabled: linear-gradient(156deg, #ecdbbf, #d9c19e);
-    --cta-text: var(--landing-cta-text);
-    --cta-border: var(--landing-cta-border);
-  }
-
   .hadith { --ornament-size: 104px; }
   .share { --ornament-size: 94px; }
   .footerTheme { --footer-ornament-size: 116px; }

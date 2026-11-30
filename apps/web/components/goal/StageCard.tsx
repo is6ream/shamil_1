@@ -5,8 +5,8 @@ import type { CSSProperties, MouseEvent } from "react";
 
 import { AMOUNT_PRESETS_RUBLES } from "@/components/donation/donation-form.model";
 import { ArrowRightIcon } from "@/components/icons/Icons";
-import { ACTIVE_GOAL, PAGES } from "@/lib/content";
-import { DONATION_DESKTOP_QUERY, requestDonation } from "@/lib/donation-request";
+import { ACTIVE_GOAL, PAGES, SECTION_IDS } from "@/lib/content";
+import { requestDonation } from "@/lib/donation-request";
 import { formatRubles } from "@/lib/goal-progress";
 import type { ActiveGoal } from "@/lib/goal-progress";
 import { stageFigures } from "@/lib/stage-card";
@@ -18,7 +18,7 @@ interface StageCardProps {
   /** Превью в админке: кнопки и ссылка не действуют, анимации нет. */
   readonly isPreview?: boolean;
   readonly className?: string;
-  readonly compactOnMobile?: boolean;
+  readonly landing?: boolean;
 }
 
 /**
@@ -29,7 +29,7 @@ interface StageCardProps {
  * CSS-анимация лишь проигрывает заполнение от нуля. Чипы не дублируют форму —
  * они просят её открыться с суммой (`requestDonation`), выбирает пресет сама форма.
  */
-export function StageCard({ goal, isPreview = false, className, compactOnMobile = false }: StageCardProps) {
+export function StageCard({ goal, isPreview = false, className, landing = false }: StageCardProps) {
   const figures = stageFigures(goal);
   const titleId = `stage-${goal.id}-title`;
   const valueText =
@@ -37,12 +37,12 @@ export function StageCard({ goal, isPreview = false, className, compactOnMobile 
   const rootClass = [
     styles.card,
     isPreview && styles.preview,
-    compactOnMobile && styles.compactOnMobile,
+    landing && styles.landing,
     className,
   ].filter(Boolean).join(" ");
 
   function openDonation(event: MouseEvent<HTMLButtonElement>, amount: number | null) {
-    if (compactOnMobile && window.matchMedia(DONATION_DESKTOP_QUERY).matches) {
+    if (landing) {
       event.currentTarget.focus({ preventScroll: true });
     }
     requestDonation(amount);
@@ -78,7 +78,7 @@ export function StageCard({ goal, isPreview = false, className, compactOnMobile 
         ) : null}
       </div>
 
-      <div className={styles.actions} role="group" aria-label={ACTIVE_GOAL.presetsLabel}>
+      <div id={landing ? SECTION_IDS.stageAmounts : undefined} className={styles.actions} role="group" aria-label={ACTIVE_GOAL.presetsLabel}>
         {AMOUNT_PRESETS_RUBLES.map((rubles) => (
           <button
             key={rubles}

@@ -10,7 +10,6 @@ import styles from "./CollectedSummary.module.css";
 interface Props {
   /** `null` — бэкенд недоступен. Показываем нейтральное «обновляем», не «0 ₽». */
   readonly campaign: Campaign | null;
-  /** Вариант подписей: полный для десктопа, короткий для телефона (макет v2). */
   readonly className?: string;
 }
 
@@ -21,10 +20,6 @@ function formatPercent(percent: number): string {
 
 /**
  * Блок «Собрано»: большая сумма, цель, прогресс-бар и строка под ним.
- *
- * На десктопе и телефоне подписи под шкалой разные (макет v2), поэтому
- * в разметке оба варианта, а показывает нужный CSS — без клиентского JS
- * и без расхождения при гидратации.
  */
 export function CollectedSummary({ campaign, className }: Props) {
   if (campaign === null) {
@@ -58,20 +53,12 @@ export function CollectedSummary({ campaign, className }: Props) {
       <AnimatedTrack percent={percent} label={`Собрано ${percentText} от цели`} />
 
       <div className={styles.meta}>
-        <p className={styles.desktopOnly}>
+        <p>
           <b>{percentText}</b> от цели
-        </p>
-        <p className={styles.mobileOnly}>
-          <b>{percentText}</b>
         </p>
 
         {date === null ? null : (
-          <p className={styles.date}>
-            <span className={styles.desktopOnly}>
-              {COLLECTED.updatedPrefix} {date}
-            </span>
-            <span className={styles.mobileOnly}>на {date}</span>
-          </p>
+          <p>{COLLECTED.updatedPrefix} {date}</p>
         )}
       </div>
     </div>

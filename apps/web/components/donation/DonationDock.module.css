@@ -10,6 +10,12 @@
 .launcher[hidden],
 .panel[hidden] { display: none; }
 
+:global(body):has(dialog:modal) .launcher { visibility: hidden; }
+
+@media (width < 901px) {
+  .launcher[data-hero-controls-visible] { visibility: hidden; }
+}
+
 .launcher {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) 15px;
@@ -18,32 +24,33 @@
   min-height: 62px;
   max-width: calc(100% - 2 * var(--dock-edge));
   padding: 9px 12px;
-  color: #fff6e5;
-  background: #092643;
-  border: 1px solid #cda66c;
+  color: var(--cta-text);
+  background: var(--grad-cta);
+  border: 1px solid var(--cta-border);
   border-radius: 16px;
-  box-shadow: 0 10px 24px #04152661;
+  box-shadow: var(--shadow-cta);
   text-align: left;
   cursor: pointer;
 }
 
-.launcher:hover { background: #133653; }
-.launcher:focus-visible { outline-offset: -3px; outline-color: #ecd4ae; }
+.launcher:hover { background: var(--cta-hover); }
+.launcher:active { background: var(--cta-active); }
+.launcher:focus-visible { outline: 2px solid var(--night-soft); outline-offset: 2px; }
 .emblem {
   display: grid;
   place-items: center;
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: #ecd4ae;
-  color: #162636;
+  background: rgb(255 243 220 / 69%);
+  color: inherit;
 }
 
 .emblem svg { width: 19px; height: 19px; }
 .label { display: grid; gap: 2px; }
 .label strong { color: inherit; font-size: 14px; line-height: 1.2; }
-.label small { color: #e4cfb2; font-size: 11.5px; line-height: 1.2; }
-.chevron { width: 12px; height: 12px; color: #ecd4ae; }
+.label small { color: inherit; font-size: 11.5px; line-height: 1.2; }
+.chevron { width: 12px; height: 12px; color: inherit; }
 
 .panel {
   --dock-height: calc(100dvh - max(var(--dock-edge), env(safe-area-inset-bottom)) - var(--dock-edge));
@@ -131,41 +138,26 @@
 }
 
 @media (min-width: 901px) {
-  :global(body):has(dialog:modal) .launcher { visibility: hidden; }
-
   .launcher {
-    grid-template-columns: 40px minmax(0, 1fr) 23px;
-    gap: 11px;
-    width: 284px;
+    grid-template-columns: 36px minmax(0, 1fr) 15px;
+    gap: 8px;
+    width: 252px;
     min-height: 64px;
     padding: 8px 11px;
-    border-color: #fff0ce;
     border-radius: 17px;
-    background: linear-gradient(116deg, #f8dfab 2%, #eec88c 54%, #d5a265 100%);
-    color: #2c190a;
-    box-shadow: inset 0 1px 0 #fff6df, 0 8px 24px rgb(3 25 43 / 36%);
     text-align: start;
   }
 
-  .launcher:hover { background: linear-gradient(116deg, #ffebc3 2%, #f4d39e 54%, #e1b77d 100%); }
-  .launcher:active { background: #e5b579; }
-  .launcher:focus-visible { outline: 2px solid var(--night-soft); outline-offset: 2px; }
-  .emblem { width: 40px; height: 40px; background: #0c2b46; color: #ffdfa4; }
+  .emblem { width: 36px; height: 36px; }
   .emblem svg { width: 21px; height: 21px; }
   .label { gap: 3px; }
-  .label strong { font-size: 17px; line-height: 1.1; }
-  .label small { color: #4c351d; font-size: 12px; line-height: 1.25; }
+  .label strong { font-size: 15px; line-height: 1.1; }
+  .label small { color: inherit; font-size: 12px; line-height: 1.25; }
   .chevron { justify-self: center; width: 15px; height: 15px; color: inherit; }
 
   .panel {
     --dock-bottom: calc(max(var(--dock-edge), env(safe-area-inset-bottom)) + var(--dock-keyboard, 0px));
     --dock-height: calc(100dvh - var(--dock-bottom) - max(var(--dock-edge), env(safe-area-inset-top)));
-    --cta-bg: var(--checkout-cta-bg);
-    --grad-cta: var(--cta-bg);
-    --cta-hover: var(--checkout-cta-hover);
-    --cta-active: var(--checkout-cta-active);
-    --cta-text: var(--checkout-cta-text);
-    --cta-border: var(--checkout-cta-border);
     inset-block-end: var(--dock-bottom);
     width: min(456px, calc(100% - 2 * var(--dock-edge)));
     border-color: #fff4df;

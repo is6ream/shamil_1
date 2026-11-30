@@ -120,13 +120,11 @@
 :root:not(:has([data-admin-theme])) :is(.input, .pay):hover { border-color: var(--accent); }
 :root:not(:has([data-admin-theme])) .input[aria-invalid="true"] { border-color: var(--danger); }
 :root:not(:has([data-admin-theme])) .vcard { border-radius: var(--r-card); }
-/* The desktop landing page uses the lighter gold from its approved artwork. */
-@media (min-width: 901px) {
-  :root:not(:has([data-admin-theme])) {
-    --landing-cta-bg: linear-gradient(156deg, #f4d6a7, #d4a166);
-    --landing-cta-hover: linear-gradient(156deg, #fae1b8, #dfae73);
-    --landing-cta-active: linear-gradient(156deg, #eac995, #ca9259);
-    --landing-cta-text: #291a0d;
-    --landing-cta-border: #a77b48;
-  }
+/* Matte gold actions on the public home page. */
+:root:not(:has([data-admin-theme])) {
+  --landing-cta-bg: linear-gradient(180deg, #f9dfb5, #e8c28a 28%, #d3a367 56%, #bc8d53 58%, #d4ac72);
+  --landing-cta-hover: linear-gradient(180deg, #ffebca, #f2d3a0 28%, #e2b47a 56%, #cb9d63 58%, #e1b779);
+  --landing-cta-active: linear-gradient(180deg, #e8c28a, #bc8d53 56%, #af8049 58%, #c49b64);
+  --landing-cta-text: #21150b;
+  --landing-cta-border: #9a703e;
 }

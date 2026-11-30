@@ -32,7 +32,6 @@
 
 .title em { color: var(--gold-light); font-style: normal; }
 .lede { max-width: 454px; margin: 18px 0; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; color: var(--text-soft); }
-.mobileOnly { display: none; }
 .goal { margin-top: 16px; }
 
 @media (max-width: 850px) {
@@ -75,8 +74,6 @@
   }
 
   .title, .lede { text-shadow: 0 1px 6px var(--night); }
-  .desktopOnly { display: none; }
-  .mobileOnly { display: inline; }
 }
 
 @media (min-width: 1024px) {
