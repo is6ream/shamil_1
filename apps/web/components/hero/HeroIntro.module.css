@@ -32,6 +32,7 @@
 
 .title em { color: var(--gold-light); font-style: normal; }
 .lede { max-width: 454px; margin: 18px 0; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; color: var(--text-soft); }
+.description { display: none; }
 .goal { margin-top: 16px; }
 
 @media (max-width: 850px) {
@@ -46,7 +47,7 @@
     --scene-height: clamp(300px, 83vw, 365px);
     position: relative;
     isolation: isolate;
-    min-block-size: var(--scene-height);
+    min-block-size: calc(var(--scene-height) + 5px);
     padding-block: 16px 120px;
   }
 
@@ -64,16 +65,61 @@
   }
 
   .badge { margin-bottom: 10px; }
-  .title { max-width: 22ch; font-size: clamp(27px, 7.8vw, 42px); }
-  .lede {
-    max-width: 39ch;
-    margin: 10px 0 0;
-    font-size: clamp(14px, 3.7vw, 17px);
-    line-height: 1.45;
-    color: var(--on-dark);
+  .title {
+    max-width: 22ch;
+    font-size: clamp(21px, 6.2vw, 26px);
+    text-shadow: 0 1px 6px var(--night);
   }
 
-  .title, .lede { text-shadow: 0 1px 6px var(--night); }
+  .lede { display: none; }
+
+  .description {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+  }
+
+  .descriptionTrigger {
+    display: grid;
+    place-items: center start;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .descriptionTrigger:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+  .descriptionTrigger span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    background: #051d37;
+    color: var(--gold-light);
+    font: 700 16px Georgia, serif;
+  }
+
+  .descriptionPanel {
+    position: absolute;
+    inset: 100% auto auto 0;
+    width: min(320px, calc(100vw - 2 * var(--page-gutter)));
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: var(--night);
+    color: var(--on-dark);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 40%);
+    font-size: 13px;
+    line-height: 1.4;
+  }
 }
 
 @media (min-width: 1024px) {

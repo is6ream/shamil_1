@@ -2,8 +2,6 @@
 
 import { useCallback, useEffect, useState, type RefObject } from "react";
 
-import { DONATION_DESKTOP_QUERY } from "@/lib/donation-request";
-
 type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
 function playChime(sound: AudioContext) {
@@ -29,13 +27,13 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
   useEffect(() => {
     if (openedOnce) return;
     const Audio = window.AudioContext ?? (window as AudioWindow).webkitAudioContext;
-    const desktop = window.matchMedia(DONATION_DESKTOP_QUERY);
+    const launcherReminderViewport = window.matchMedia("(768px <= width < 901px)");
     let sound: AudioContext | undefined;
     let elapsed = false;
     let closeTimer: number | undefined;
 
     function prepareSound(event: Event) {
-      if (desktop.matches || !event.isTrusted || (event.target instanceof Node && launcher.current?.contains(event.target)) || !Audio) return;
+      if (!launcherReminderViewport.matches || !event.isTrusted || (event.target instanceof Node && launcher.current?.contains(event.target)) || !Audio) return;
       try {
         sound ??= new Audio();
         if (sound.state === "suspended") void sound.resume().catch(() => {});
@@ -48,7 +46,7 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
       document.removeEventListener("pointerup", prepareSound);
       document.removeEventListener("keydown", prepareSound);
       document.removeEventListener("visibilitychange", remind);
-      desktop.removeEventListener("change", remind);
+      launcherReminderViewport.removeEventListener("change", remind);
     }
 
     function closeSound() {
@@ -56,7 +54,7 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
     }
 
     function remind() {
-      if (desktop.matches || !elapsed || document.visibilityState !== "visible") return;
+      if (!launcherReminderViewport.matches || !elapsed || document.visibilityState !== "visible") return;
       stopListening();
       clearTimeout(mobileTimer);
       if (launcher.current?.hidden) return;
@@ -72,7 +70,7 @@ export function useDonationReminder(launcher: RefObject<HTMLButtonElement | null
     document.addEventListener("pointerup", prepareSound);
     document.addEventListener("keydown", prepareSound);
     document.addEventListener("visibilitychange", remind);
-    desktop.addEventListener("change", remind);
+    launcherReminderViewport.addEventListener("change", remind);
     const mobileTimer = window.setTimeout(() => {
       elapsed = true;
       remind();

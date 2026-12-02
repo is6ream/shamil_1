@@ -5,6 +5,7 @@ import type { ActiveGoal } from "@/lib/goal-progress";
 import { HERO } from "@/lib/content";
 
 import { CollectedSummary } from "./CollectedSummary";
+import { HeroDescription } from "./HeroDescription";
 import { InterviewPreview } from "./InterviewPreview";
 import styles from "./HeroIntro.module.css";
 
@@ -31,6 +32,7 @@ export function HeroIntro({ campaign, hero = HERO, goal = null, video }: Props) 
         </h1>
 
         <p className={styles.lede}>{hero.lede}</p>
+        <HeroDescription text={hero.lede} />
       </div>
 
       <InterviewPreview video={video} />

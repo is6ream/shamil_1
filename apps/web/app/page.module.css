@@ -161,7 +161,6 @@
 }
 
 @media (max-width: 767px) {
-  :global(body):has(.page) { padding-bottom: 83px; }
   .page { --section-space: 26px; --hero-fade: 68px; }
   .heroBackdrop::before, .heroBackdrop::after { content: none; }
   .hero { padding-bottom: 58px; }
