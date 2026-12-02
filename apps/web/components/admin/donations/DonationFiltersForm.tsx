@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { FormEvent } from "react";
 
 import { Button } from "@/components/admin/ui/Button";
+import { FilterIcon, SearchIcon } from "@/components/admin/ui/AdminIcons";
 import { SelectField, TextField } from "@/components/admin/ui/Field";
 import type { SelectOption } from "@/components/admin/ui/Field";
 import { EMPTY_DONATION_FILTERS, countActiveFilters, donationFiltersToParams } from "@/lib/admin/donations";
@@ -30,7 +31,7 @@ const PROVIDER_OPTIONS: readonly SelectOption[] = Object.entries(PROVIDER_LABELS
 const SORT_OPTIONS: readonly SelectOption[] = [
   { value: "createdAt:desc", label: "Сначала новые" },
   { value: "createdAt:asc", label: "Сначала старые" },
-  { value: "paidAt:desc", label: "По дате оплаты, новые" },
+  { value: "paidAt:desc", label: "По дате оплаты" },
   { value: "amount:desc", label: "Сначала крупные" },
   { value: "amount:asc", label: "Сначала мелкие" },
 ];
@@ -50,6 +51,7 @@ interface Props {
 export function DonationFiltersForm({ applied, regions, canSearchPersonalData, onApply }: Props) {
   const [draft, setDraft] = useState<DonationFilters>(applied);
   const [isExpanded, setIsExpanded] = useState(countActiveFilters(applied) > 2);
+  const extraFiltersId = useId();
   const check = donationFiltersToParams(draft);
   const errors = check.ok ? {} : check.errors;
   const activeCount = countActiveFilters(applied);
@@ -95,6 +97,8 @@ export function DonationFiltersForm({ applied, regions, canSearchPersonalData, o
           value={draft.q}
           onChange={(event) => set("q", event.target.value)}
           hint={searchHint}
+          icon={<SearchIcon />}
+          placeholder="Номер счёта или подпись"
           autoComplete="off"
         />
         <SelectField
@@ -110,102 +114,100 @@ export function DonationFiltersForm({ applied, regions, canSearchPersonalData, o
           value={`${draft.sort}:${draft.order}`}
           onChange={(event) => handleSort(event.target.value)}
         />
+        <div className={styles.filterActions}>
+          <Button variant="ghost" aria-expanded={isExpanded} aria-controls={extraFiltersId}
+            onClick={() => setIsExpanded((value) => !value)}>
+            <FilterIcon width={16} height={16} /> {isExpanded ? "Меньше фильтров" : "Все фильтры"}
+          </Button>
+          <Button type="submit" disabled={!check.ok}>Показать</Button>
+        </div>
       </div>
 
-      {isExpanded ? (
-        <div className={styles.filterGrid}>
-          <TextField
-            label="Период с"
-            type="date"
-            value={draft.from}
-            onChange={(event) => set("from", event.target.value)}
-          />
-          <TextField
-            label="по (включительно)"
-            type="date"
-            value={draft.to}
-            onChange={(event) => set("to", event.target.value)}
-            error={errors.to}
-          />
-          <SelectField
-            label="Период считать по дате"
-            options={[
-              { value: "created", label: "создания" },
-              { value: "paid", label: "оплаты" },
-            ]}
-            value={draft.dateField}
-            onChange={(event) => set("dateField", event.target.value as DonationFilters["dateField"])}
-            hint="Даты — по времени Уфы"
-          />
-          <SelectField
-            label="Способ"
-            emptyLabel="Любой"
-            options={METHOD_OPTIONS}
-            value={draft.method}
-            onChange={(event) => set("method", event.target.value)}
-          />
-          <SelectField
-            label="Провайдер"
-            emptyLabel="Любой"
-            options={PROVIDER_OPTIONS}
-            value={draft.provider}
-            onChange={(event) => set("provider", event.target.value)}
-          />
-          <SelectField
-            label="Регион"
-            emptyLabel="Любой"
-            options={regions}
-            value={draft.regionSlug}
-            onChange={(event) => set("regionSlug", event.target.value)}
-          />
-          <TextField
-            label="Сумма от, ₽"
-            inputMode="decimal"
-            value={draft.minRubles}
-            onChange={(event) => set("minRubles", event.target.value)}
-            error={errors.minRubles}
-          />
-          <TextField
-            label="Сумма до, ₽"
-            inputMode="decimal"
-            value={draft.maxRubles}
-            onChange={(event) => set("maxRubles", event.target.value)}
-            error={errors.maxRubles}
-          />
-          <TextField
-            label="utm_source"
-            value={draft.utmSource}
-            onChange={(event) => set("utmSource", event.target.value)}
-            autoComplete="off"
-          />
-          <TextField
-            label="utm_medium"
-            value={draft.utmMedium}
-            onChange={(event) => set("utmMedium", event.target.value)}
-            autoComplete="off"
-          />
-          <TextField
-            label="utm_campaign"
-            value={draft.utmCampaign}
-            onChange={(event) => set("utmCampaign", event.target.value)}
-            autoComplete="off"
-          />
-        </div>
-      ) : null}
-
-      <div className={styles.filterActions}>
-        <Button type="submit" isSmall disabled={!check.ok}>
-          Показать
-        </Button>
-        <Button variant="ghost" isSmall aria-expanded={isExpanded} onClick={() => setIsExpanded((value) => !value)}>
-          {isExpanded ? "Меньше фильтров" : "Все фильтры"}
-        </Button>
-        {activeCount > 0 ? (
+      <div id={extraFiltersId} className={styles.filterGrid} hidden={!isExpanded}>
+        <TextField
+          label="Период с"
+          type="date"
+          value={draft.from}
+          onChange={(event) => set("from", event.target.value)}
+        />
+        <TextField
+          label="по (включительно)"
+          type="date"
+          value={draft.to}
+          onChange={(event) => set("to", event.target.value)}
+          error={errors.to}
+        />
+        <SelectField
+          label="Период считать по дате"
+          options={[
+            { value: "created", label: "создания" },
+            { value: "paid", label: "оплаты" },
+          ]}
+          value={draft.dateField}
+          onChange={(event) => set("dateField", event.target.value as DonationFilters["dateField"])}
+          hint="Даты — по времени Уфы"
+        />
+        <SelectField
+          label="Способ"
+          emptyLabel="Любой"
+          options={METHOD_OPTIONS}
+          value={draft.method}
+          onChange={(event) => set("method", event.target.value)}
+        />
+        <SelectField
+          label="Провайдер"
+          emptyLabel="Любой"
+          options={PROVIDER_OPTIONS}
+          value={draft.provider}
+          onChange={(event) => set("provider", event.target.value)}
+        />
+        <SelectField
+          label="Регион"
+          emptyLabel="Любой"
+          options={regions}
+          value={draft.regionSlug}
+          onChange={(event) => set("regionSlug", event.target.value)}
+        />
+        <TextField
+          label="Сумма от, ₽"
+          inputMode="decimal"
+          value={draft.minRubles}
+          onChange={(event) => set("minRubles", event.target.value)}
+          error={errors.minRubles}
+        />
+        <TextField
+          label="Сумма до, ₽"
+          inputMode="decimal"
+          value={draft.maxRubles}
+          onChange={(event) => set("maxRubles", event.target.value)}
+          error={errors.maxRubles}
+        />
+        <TextField
+          label="utm_source"
+          value={draft.utmSource}
+          onChange={(event) => set("utmSource", event.target.value)}
+          autoComplete="off"
+        />
+        <TextField
+          label="utm_medium"
+          value={draft.utmMedium}
+          onChange={(event) => set("utmMedium", event.target.value)}
+          autoComplete="off"
+        />
+        <TextField
+          label="utm_campaign"
+          value={draft.utmCampaign}
+          onChange={(event) => set("utmCampaign", event.target.value)}
+          autoComplete="off"
+        />
+      </div>
+      {activeCount > 0 ? (
+        <div className={styles.filterReset}>
           <Button variant="ghost" isSmall onClick={handleReset}>
             Сбросить ({activeCount})
           </Button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </form>
   );
 }

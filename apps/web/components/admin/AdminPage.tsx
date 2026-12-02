@@ -15,13 +15,13 @@ interface Props {
 export function AdminPage({ title, lead, actions, isWide = false, children }: Props) {
   return (
     <div className={`${styles.page} ${isWide ? styles.wide : ""}`}>
-      <div className={styles.head}>
+      <header className={styles.head}>
         <div>
           <h1 className={styles.title}>{title}</h1>
           {lead ? <p className={styles.lead}>{lead}</p> : null}
         </div>
         {actions ? <div className={styles.actions}>{actions}</div> : null}
-      </div>
+      </header>
       {children}
     </div>
   );

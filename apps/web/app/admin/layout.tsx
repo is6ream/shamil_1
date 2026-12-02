@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { ToastProvider } from "@/components/admin/ui/Toasts";
 import { AdminSessionProvider } from "@/lib/admin/session";
+
+import "./admin-theme.css";
 
 /**
  * Корень админки. Серверный только ради metadata: сами страницы клиентские,
@@ -13,14 +15,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+export const viewport: Viewport = { themeColor: "#001933" };
+
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <AdminSessionProvider>
-      <ToastProvider>
-        {/* Keep public color tokens off admin pages, including client navigation. */}
-        <span hidden data-admin-theme />
-        {children}
-      </ToastProvider>
-    </AdminSessionProvider>
+    <div data-admin-theme>
+      <AdminSessionProvider>
+        <ToastProvider>{children}</ToastProvider>
+      </AdminSessionProvider>
+    </div>
   );
 }

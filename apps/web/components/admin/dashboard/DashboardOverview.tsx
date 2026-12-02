@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { ArrowRightIcon } from "@/components/icons/Icons";
+import { DonationIcon } from "@/components/admin/ui/AdminIcons";
 import { Meter, Section } from "@/components/admin/ui/Blocks";
 import { Button } from "@/components/admin/ui/Button";
 import { DataTable } from "@/components/admin/ui/DataTable";
@@ -49,22 +51,32 @@ const METHOD_COLUMNS: readonly Column<MethodRow>[] = [
   { key: "total", header: "Сумма", isNumeric: true, render: (row) => formatKopecks(row.totalKopecks) },
 ];
 
-const RECENT_COLUMNS: readonly Column<RecentRow>[] = [
-  {
-    key: "invoice",
-    header: "№",
-    render: (row) => <Link href={`/admin/donations/${row.id}`}>{`№ ${row.invoiceNo}`}</Link>,
-  },
-  { key: "paidAt", header: "Оплачено", render: (row) => formatDateTime(row.paidAt) },
-  { key: "amount", header: "Сумма", isNumeric: true, render: (row) => formatKopecks(row.paidAmountKopecks) },
-  {
-    key: "method",
-    header: "Способ",
-    render: (row) => `${methodLabel(row.method)} · ${providerLabel(row.provider)}`,
-  },
-  { key: "region", header: "Регион", render: (row) => row.regionName ?? "—" },
-  { key: "donor", header: "Подпись", render: (row) => row.donorName ?? "Анонимно" },
-];
+function RecentDonations({ rows }: { readonly rows: readonly RecentRow[] }) {
+  return (
+    <Section title="Последние поступления">
+      {rows.length === 0 ? <EmptyState title="Оплаченных поступлений пока нет." /> : (
+        <ul className={styles.recent}>
+          {rows.map((row) => (
+            <li key={row.id}>
+              <Link href={`/admin/donations/${row.id}`}>
+                <span className={styles.recentIcon}><DonationIcon /></span>
+                <span>
+                  <strong>{formatKopecks(row.paidAmountKopecks)}</strong>
+                  <small>{methodLabel(row.method)} · {providerLabel(row.provider)}</small>
+                  <small>{row.regionName ?? "Регион не указан"} · {row.donorName ?? "Анонимно"}</small>
+                </span>
+                <time dateTime={row.paidAt}>{formatDateTime(row.paidAt)}</time>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href="/admin/donations" className="btn btn-ghost btn-block">
+        Все пожертвования <ArrowRightIcon width={16} height={16} />
+      </Link>
+    </Section>
+  );
+}
 
 function CampaignProgress({ data }: { readonly data: Dashboard }) {
   const { can } = useAdminSession();
@@ -73,7 +85,7 @@ function CampaignProgress({ data }: { readonly data: Dashboard }) {
 
   return (
     <div className={styles.progress}>
-      <div>
+      <div className={styles.metricPrimary}>
         <p className={styles.metricLabel}>Собрано на стройку</p>
         <p className={styles.metricValue}>{formatKopecks(campaign.collectedKopecks)}</p>
         <Meter label="Собрано от общей цели" percent={total} />
@@ -82,7 +94,7 @@ function CampaignProgress({ data }: { readonly data: Dashboard }) {
           {formatCount(campaign.donationsCount)} пожертвований
         </p>
       </div>
-      <div>
+      <div className={styles.metric}>
         <p className={styles.metricLabel}>Цель месяца</p>
         {monthlyGoal ? (
           <>
@@ -141,52 +153,58 @@ export function DashboardOverview() {
 
   return (
     <>
-      <Section title="Сбор">
-        {data ? <CampaignProgress data={data} /> : null}
-        {isLoading && data === null ? <LoadingState /> : null}
-        {error ? <ErrorState message={error} onRetry={reload} /> : null}
-      </Section>
+      {data ? <CampaignProgress data={data} /> : null}
+      {isLoading && data === null ? <LoadingState /> : null}
+      {error ? <ErrorState message={error} onRetry={reload} /> : null}
 
-      <Section title="Поступления за период">
-        <div className={styles.presets} role="group" aria-label="Период">
-          {PRESETS.map((preset) => (
-            <Button
-              key={preset.value}
-              isSmall
-              variant={period.preset === preset.value ? "primary" : "ghost"}
-              aria-pressed={period.preset === preset.value}
-              onClick={() => setPeriod((current) => ({ ...current, preset: preset.value }))}
-            >
-              {preset.label}
-            </Button>
-          ))}
-        </div>
-        {period.preset === "custom" ? (
-          <div className={styles.customPeriod}>
-            <TextField
-              label="С"
-              type="date"
-              value={period.from}
-              onChange={(event) => setPeriod((current) => ({ ...current, from: event.target.value }))}
-            />
-            <TextField
-              label="По (включительно)"
-              type="date"
-              value={period.to}
-              onChange={(event) => setPeriod((current) => ({ ...current, to: event.target.value }))}
-              error={anchored.ok ? null : anchored.error}
-              hint="Не длиннее 366 дней, даты — по Уфе"
-            />
+      <div className={styles.dashboardGrid}>
+        <Section title="Поступления за период">
+          {anchored.ok ? (
+            <p className={styles.periodLabel}>
+              {formatPlainDate(anchored.period.fromDay)} — {formatPlainDate(anchored.period.toDay)} · время Уфы
+            </p>
+          ) : null}
+          <div className={styles.presets} role="group" aria-label="Период">
+            {PRESETS.map((preset) => (
+              <Button
+                key={preset.value}
+                isSmall
+                variant={period.preset === preset.value ? "primary" : "ghost"}
+                aria-pressed={period.preset === preset.value}
+                onClick={() => setPeriod((current) => ({ ...current, preset: preset.value }))}
+              >
+                {preset.label}
+              </Button>
+            ))}
           </div>
-        ) : null}
+          {period.preset === "custom" ? (
+            <div className={styles.customPeriod}>
+              <TextField
+                label="С"
+                type="date"
+                value={period.from}
+                onChange={(event) => setPeriod((current) => ({ ...current, from: event.target.value }))}
+              />
+              <TextField
+                label="По (включительно)"
+                type="date"
+                value={period.to}
+                onChange={(event) => setPeriod((current) => ({ ...current, to: event.target.value }))}
+                error={anchored.ok ? null : anchored.error}
+                hint="Не длиннее 366 дней, даты — по Уфе"
+              />
+            </div>
+          ) : null}
 
-        {data && anchored.ok ? (
-          <>
-            <PeriodTotals data={data} />
-            <DayChart days={fillDays(data.byDay, anchored.period.fromDay, anchored.period.toDay)} />
-          </>
-        ) : null}
-      </Section>
+          {data && anchored.ok ? (
+            <>
+              <PeriodTotals data={data} />
+              <DayChart days={fillDays(data.byDay, anchored.period.fromDay, anchored.period.toDay)} />
+            </>
+          ) : null}
+        </Section>
+        {data ? <RecentDonations rows={data.recent} /> : null}
+      </div>
 
       {data ? (
         <>
@@ -215,16 +233,6 @@ export function DashboardOverview() {
                 rows={data.byMethod}
                 rowKey={(row) => row.method ?? "none"}
               />
-            )}
-          </Section>
-          <Section
-            title="Последние поступления"
-            actions={<Link href="/admin/donations">Все пожертвования →</Link>}
-          >
-            {data.recent.length === 0 ? (
-              <EmptyState title="Оплаченных поступлений пока нет." />
-            ) : (
-              <DataTable caption="Последние поступления" columns={RECENT_COLUMNS} rows={data.recent} rowKey={(row) => row.id} />
             )}
           </Section>
         </>

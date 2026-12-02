@@ -1,0 +1,193 @@
+@font-face {
+  font-family: "Admin Montserrat";
+  src: url("/admin/montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0-FF, U+2000-206F, U+20AC, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: "Admin Montserrat";
+  src: url("/admin/montserrat-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Admin Montserrat";
+  src: url("/admin/montserrat-symbols.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+20A0-20AB, U+20AD-20C0;
+}
+
+[data-admin-theme] {
+  --admin-nav: #001933;
+  --admin-nav-line: #415167;
+  --admin-nav-active: #142e4a;
+  --admin-nav-text: #d8e2ee;
+  --admin-ivory: #fff8ed;
+  --admin-gold: #f0d19b;
+  --admin-paper: #fffcf6;
+  --admin-gilded: linear-gradient(#f9dfb5, #e8c28a 28%, #d3a367 56%, #bc8d53 58%, #d4ac72);
+  --admin-gilded-hover: linear-gradient(#ffe8c7, #dbb57c);
+  --admin-head: 65px;
+  --admin-side: 244px;
+  --admin-tabs: 65px;
+  --admin-focus: #226391;
+
+  --bg: #f9f5ec;
+  --surface: #fff;
+  --surface-sunken: #f5eee2;
+  --border: #ded4c3;
+  --control-border: #b9ad99;
+  --ink: #102a43;
+  --text-strong: var(--ink);
+  --text-soft: #475665;
+  --accent: #1d517e;
+  --accent-quiet: var(--accent);
+  --accent-hover: #0d3659;
+  --accent-soft: #e5edf5;
+  --panel-bg: var(--admin-nav);
+  --danger: #892f2d;
+  --danger-soft: #fff3f1;
+  --font-text: "Admin Montserrat", "Segoe UI", sans-serif;
+  --font-display: var(--font-text);
+  --fs-body: 14px;
+  --fs-small: 13px;
+  --fs-micro: 12px;
+  --fs-h2: 20px;
+  --fs-h3: 16px;
+  --fs-amount-md: 31px;
+  --r-md: 18px;
+  --r-card: 24px;
+  --r-field: 11px;
+  --control-h: 43px;
+  --control-h-sm: 36px;
+
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+  font: 500 14px/1.55 var(--font-text);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+[data-admin-theme] :is(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+[data-admin-theme] :is(button, input, select, textarea) {
+  font: inherit;
+}
+
+[data-admin-theme] a {
+  text-underline-offset: .2em;
+}
+
+[data-admin-theme] :focus-visible {
+  outline: 2px solid var(--admin-focus);
+  outline-offset: 3px;
+}
+
+[data-admin-theme] ::selection {
+  color: var(--admin-nav);
+  background: #e8c28a;
+}
+
+html:has([data-admin-theme] dialog[open]) {
+  overflow: hidden;
+}
+
+html:has([data-admin-theme]) {
+  scroll-padding-top: 81px;
+}
+
+@media (max-width: 1040px) {
+  [data-admin-theme] {
+    --admin-head: 64px;
+  }
+
+  html:has([data-admin-theme]) {
+    scroll-padding-bottom: calc(81px + env(safe-area-inset-bottom));
+  }
+}
+[data-admin-theme] .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-h);
+  height: auto;
+  max-width: 100%;
+  padding: 9px 15px;
+  border: 1px solid #d5c8b3;
+  border-radius: var(--r-field);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+  font: 700 14px/1.22 var(--font-text);
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  transform: none;
+}
+
+[data-admin-theme] .btn:hover:not(:disabled) {
+  background: var(--surface-sunken);
+}
+
+[data-admin-theme] .btn:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+[data-admin-theme] .btn-primary {
+  border-color: #9a703e;
+  background: var(--admin-gilded);
+  color: #21150b;
+}
+
+[data-admin-theme] .btn-primary:hover:not(:disabled) {
+  background: var(--admin-gilded-hover);
+}
+
+[data-admin-theme] .btn-sm {
+  min-height: var(--control-h-sm);
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+[data-admin-theme] .btn[aria-pressed="true"], [data-admin-theme] .btn[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+[data-admin-theme] .btn:is([aria-pressed="true"], [aria-selected="true"]):hover:not(:disabled) {
+  background: #1d4568;
+}
+
+[data-admin-theme] .btn:disabled {
+  opacity: .58;
+}
+
+[data-admin-theme] .card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+@media (max-width: 680px) {
+  [data-admin-theme] .card { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-admin-theme] .btn { transition: none; }
+}

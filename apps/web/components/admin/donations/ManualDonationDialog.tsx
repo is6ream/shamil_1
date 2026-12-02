@@ -126,21 +126,23 @@ function ManualDonationFormBody({ regions, onClose, onCreated }: Omit<Props, "is
   return (
     <>
       <form className={styles.manualForm} onSubmit={handleSubmit} noValidate>
-        <TextField
-          label="Сумма, ₽"
-          inputMode="decimal"
-          autoComplete="off"
-          value={form.amount}
-          onChange={(event) => set("amount", event.target.value)}
-          error={errors.amount}
-          data-autofocus
-        />
-        <SelectField
-          label="Способ"
-          options={METHOD_OPTIONS}
-          value={form.method}
-          onChange={(event) => set("method", event.target.value as ManualMethod)}
-        />
+        <div className={styles.manualPair}>
+          <TextField
+            label="Сумма, ₽"
+            inputMode="decimal"
+            autoComplete="off"
+            value={form.amount}
+            onChange={(event) => set("amount", event.target.value)}
+            error={errors.amount}
+            data-autofocus
+          />
+          <SelectField
+            label="Способ"
+            options={METHOD_OPTIONS}
+            value={form.method}
+            onChange={(event) => set("method", event.target.value as ManualMethod)}
+          />
+        </div>
         <TextAreaField
           label="Комментарий"
           value={form.comment}
@@ -162,23 +164,25 @@ function ManualDonationFormBody({ regions, onClose, onCreated }: Omit<Props, "is
           error={errors.paidAt}
           hint="Не меняйте, если деньги пришли только что."
         />
-        <SelectField
-          label="Регион (необязательно)"
-          emptyLabel="Не указан"
-          options={regions}
-          value={form.regionSlug}
-          onChange={(event) => set("regionSlug", event.target.value)}
-        />
-        <SelectField
-          label="Откуда узнали о сборе (необязательно)"
-          emptyLabel="Не знаем"
-          options={HOW_DID_YOU_HEAR_OPTIONS}
-          value={form.howDidYouHear ?? ""}
-          onChange={(event) =>
-            set("howDidYouHear", event.target.value === "" ? undefined : (event.target.value as HowDidYouHear))
-          }
-          hint="Если человек сказал или написал в назначении перевода. Попадёт в раздел «Источники»."
-        />
+        <div className={styles.manualPair}>
+          <SelectField
+            label="Регион (необязательно)"
+            emptyLabel="Не указан"
+            options={regions}
+            value={form.regionSlug}
+            onChange={(event) => set("regionSlug", event.target.value)}
+          />
+          <SelectField
+            label="Откуда узнали о сборе (необязательно)"
+            emptyLabel="Не знаем"
+            options={HOW_DID_YOU_HEAR_OPTIONS}
+            value={form.howDidYouHear ?? ""}
+            onChange={(event) =>
+              set("howDidYouHear", event.target.value === "" ? undefined : (event.target.value as HowDidYouHear))
+            }
+            hint="Если человек сказал или написал в назначении перевода. Попадёт в раздел «Источники»."
+          />
+        </div>
         <CheckboxField
           label="Анонимно"
           checked={form.isAnonymous}
@@ -197,11 +201,11 @@ function ManualDonationFormBody({ regions, onClose, onCreated }: Omit<Props, "is
         )}
         <FormErrors messages={mutation.errors} />
         <FormActions>
-          <Button type="submit" isBusy={mutation.isPending}>
-            Внести
-          </Button>
           <Button variant="ghost" onClick={onClose} disabled={mutation.isPending}>
             Отмена
+          </Button>
+          <Button type="submit" isBusy={mutation.isPending}>
+            Внести
           </Button>
         </FormActions>
       </form>

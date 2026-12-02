@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import { clampPercent } from "@/lib/money";
+import { CheckMarkIcon } from "@/components/icons/Icons";
 
+import { AlertIcon, ClockIcon, InfoIcon, NeutralStatusIcon } from "./AdminIcons";
 import styles from "./Blocks.module.css";
 
 /** Мелкие строительные блоки экранов админки. */
@@ -58,9 +60,18 @@ export function KeyValueList({ rows }: { readonly rows: readonly KeyValueRow[] }
 
 type BadgeTone = "neutral" | "success" | "warning" | "danger" | "info";
 
+const BADGE_ICONS = {
+  neutral: NeutralStatusIcon,
+  success: CheckMarkIcon,
+  warning: ClockIcon,
+  danger: AlertIcon,
+  info: InfoIcon,
+} as const;
+
 /** Плашка статуса: «Оплачено», «Черновик», «Скрыто». */
 export function Badge({ tone = "neutral", children }: { readonly tone?: BadgeTone; readonly children: ReactNode }) {
-  return <span className={`${styles.badge} ${styles[tone]}`}>{children}</span>;
+  const Icon = BADGE_ICONS[tone];
+  return <span className={`${styles.badge} ${styles[tone]}`}><Icon width={14} height={14} />{children}</span>;
 }
 
 interface MeterProps {
@@ -68,20 +79,20 @@ interface MeterProps {
   readonly percent: number;
 }
 
-/** Шкала прогресса сайта (`.track` из kit.css) с подписью для скринридера. */
+/** Шкала прогресса с подписью для скринридера. */
 export function Meter({ label, percent }: MeterProps) {
   const width = clampPercent(percent);
 
   return (
     <div
-      className="track"
+      className={styles.meter}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(width)}
     >
-      <span className="fill" style={{ "--p": `${width}%` } as CSSProperties} />
+      <span style={{ "--p": `${width}%` } as CSSProperties} />
     </div>
   );
 }

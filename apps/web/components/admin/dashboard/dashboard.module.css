@@ -71,6 +71,7 @@
 }
 
 .chartCaption {
+  font-weight: 650;
   min-height: 1.5em;
   margin: 0 0 var(--sp-2);
   color: var(--text-strong);
@@ -159,4 +160,147 @@
   .totals {
     grid-template-columns: 1fr;
   }
+}
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.24fr) minmax(285px, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  margin-block: 17px;
+}
+
+[data-admin-theme] .dashboardGrid > section { margin-top: 0; }
+
+.progress {
+  gap: 18px;
+}
+
+.metric, .metricPrimary {
+  min-width: 0;
+  padding: 16px 21px 17px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--admin-paper);
+}
+
+.metricPrimary {
+  --admin-meter-track: #294462;
+  --admin-meter-fill: var(--admin-gold);
+  border-color: #233b53;
+  background: var(--admin-nav);
+  color: var(--admin-ivory);
+}
+
+.metricPrimary .metricValue { color: var(--admin-gold); }
+.metricPrimary :is(.metricNote, .metricLabel) { color: #eee3d2; }
+.metricLabel {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.metricValue {
+  margin: 4px 0 11px;
+  font: 750 31px/1.22 var(--font-text);
+  letter-spacing: -.035em;
+}
+
+.totals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+.totals div { min-width: 0; padding: 0; border-radius: 0; background: none; }
+.totals div + div { border-left: 1px solid var(--border); padding-left: 12px; }
+.totals dd { font-size: 20px; }
+
+.recent {
+  max-height: 350px;
+  margin: 0 0 16px;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #ad9d85 var(--surface-sunken);
+  scrollbar-width: thin;
+  list-style: none;
+}
+.recent li { border-top: 1px solid var(--border); }
+.recent li:last-child { border-bottom: 1px solid var(--border); }
+
+.recent a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding-block: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.recent a:hover strong { text-decoration: underline; }
+.recent strong, .recent small { display: block; }
+.recent small, .recent time { color: var(--text-soft); font-size: 11px; }
+.recent time { max-width: 76px; text-align: right; }
+
+.recentIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+}
+
+.bar { fill: #264865; }
+.barActive { fill: #9a703e; }
+
+@media (max-width: 740px) {
+  .dashboardGrid { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-block: 12px; }
+}
+@media (max-width: 680px) {
+  .progress { gap: 12px; }
+  .metric, .metricPrimary { padding: 14px 18px; }
+  .metricValue { font-size: 27px; }
+  .totals { gap: 5px; }
+  .totals div + div { padding-left: 6px; }
+  .totals dt { font-size: 10px; }
+  .totals dd { font-size: 15px; }
+  .chartSvg { height: 133px; }
+}
+
+.periodLabel {
+  margin: -9px 0 15px;
+  color: var(--text-soft);
+}
+
+.chartPlot {
+  display: grid;
+  grid-template-columns: minmax(42px, auto) minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.chartScale {
+  position: relative;
+  color: var(--text-soft);
+  font-size: 11px;
+  text-align: right;
+}
+
+.chartScale span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.chartPlot .axis {
+  grid-column: 2;
+  margin-inline: 8px;
+}
+
+@media (max-width: 680px) {
+  .periodLabel { margin-top: -7px; margin-bottom: 12px; font-size: 12px; }
+  .chartScale, .chartPlot .axis { font-size: 9px; }
 }

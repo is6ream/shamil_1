@@ -90,3 +90,8 @@
     display: block !important;
   }
 }
+
+.editor textarea { line-height: 1.55; }
+.editor textarea[rows="16"] { min-height: 280px; }
+.preview { border-style: solid; background: var(--admin-paper); }
+.previewLabel { letter-spacing: normal; text-transform: none; font-weight: 650; }

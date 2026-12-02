@@ -128,3 +128,7 @@
     align-items: end;
   }
 }
+
+.tabs { flex-wrap: wrap; }
+.tab { border-radius: var(--r-field); }
+.tab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }

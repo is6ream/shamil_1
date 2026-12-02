@@ -31,17 +31,17 @@ function describedBy(id: string, error?: string | null, hint?: ReactNode): strin
 function FieldFrame({ id, label, error, hint, children }: FieldFrameProps) {
   return (
     <div className={styles.field}>
-      <label className={field.label} htmlFor={id}>
+      <label className={`${field.label} ${styles.label}`} htmlFor={id}>
         {label}
       </label>
       {children}
       {hint && !error ? (
-        <p id={`${id}-hint`} className={field.hint}>
+        <p id={`${id}-hint`} className={`${field.hint} ${styles.hint}`}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className={field.error}>
+        <p id={`${id}-error`} className={`${field.error} ${styles.error}`}>
           {error}
         </p>
       ) : null}
@@ -53,20 +53,31 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & {
   readonly label: string;
   readonly error?: string | null;
   readonly hint?: ReactNode;
+  readonly icon?: ReactNode;
+  readonly trailingAction?: ReactNode;
 };
 
-export function TextField({ label, error, hint, className, ...input }: TextFieldProps) {
+export function TextField({ label, error, hint, className, icon, trailingAction, ...input }: TextFieldProps) {
   const id = useId();
+  const control = (
+    <input
+      {...input}
+      id={id}
+      className={`${field.input} ${styles.input} ${className ?? ""}`}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(id, error, hint)}
+    />
+  );
 
   return (
     <FieldFrame id={id} label={label} error={error} hint={hint}>
-      <input
-        {...input}
-        id={id}
-        className={`${field.input} ${className ?? ""}`}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(id, error, hint)}
-      />
+      {icon || trailingAction ? (
+        <div className={styles.control}>
+          {icon ? <span className={styles.controlIcon} aria-hidden="true">{icon}</span> : null}
+          {control}
+          {trailingAction}
+        </div>
+      ) : control}
     </FieldFrame>
   );
 }
@@ -85,7 +96,7 @@ export function TextAreaField({ label, error, hint, className, ...textarea }: Te
       <textarea
         {...textarea}
         id={id}
-        className={`${field.input} ${styles.textarea} ${className ?? ""}`}
+        className={`${field.input} ${styles.input} ${styles.textarea} ${className ?? ""}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
       />
@@ -115,7 +126,7 @@ export function SelectField({ label, options, emptyLabel, error, hint, className
       <select
         {...select}
         id={id}
-        className={`${field.input} ${styles.select} ${className ?? ""}`}
+        className={`${field.input} ${styles.input} ${styles.select} ${className ?? ""}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
       >
@@ -150,7 +161,7 @@ export function CheckboxField({ label, hint, className, ...input }: CheckboxFiel
       />
       <label htmlFor={id}>{label}</label>
       {hint ? (
-        <p id={`${id}-hint`} className={`${field.hint} ${styles.checkHint}`}>
+        <p id={`${id}-hint`} className={`${field.hint} ${styles.hint} ${styles.checkHint}`}>
           {hint}
         </p>
       ) : null}

@@ -1,23 +1,72 @@
 .page {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
-  padding: var(--sp-4);
+  background: var(--admin-nav);
+  color: var(--admin-ivory);
+}
+
+.header {
+  --admin-focus: var(--admin-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--admin-head);
+  padding-inline: max(20px, 4.6vw);
+  border-bottom: 1px solid var(--admin-nav-line);
+}
+
+.header a { padding-inline: 0; }
+
+.hero {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: start;
+  min-height: 560px;
+  padding: 60px max(20px, 9vw) 80px;
+  background: linear-gradient(90deg, #001933e0, #00193385 34%, #00193306 76%),
+    url("/admin/mosque-sketch.webp") center 55% / cover no-repeat;
 }
 
 .card {
-  width: min(100%, 420px);
+  width: min(474px, 100%);
+  padding: 30px 32px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--admin-paper);
+  color: var(--ink);
 }
 
-.title {
-  font-size: var(--fs-h3);
+.title { font-size: 31px; line-height: 1.17; }
+.lead { margin: 7px 0 21px; color: var(--text-soft); }
+.form { display: grid; gap: 17px; }
+.form > * { margin-top: 0 !important; }
+.form .submit { min-height: 51px; margin-top: 4px !important; }
+.caption {
+  position: absolute;
+  right: 4.7vw;
+  bottom: 19px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #001933b0;
+  font-size: 11px;
 }
 
-.lead {
-  margin: var(--sp-1) 0 var(--sp-6);
-  color: var(--text-soft);
-}
-
-.submit {
-  margin-top: var(--sp-6);
+@media (max-width: 680px) {
+  .header { padding-inline: 12px; }
+  .header a:first-child strong { font-size: 14px; }
+  .header a:first-child small { font-size: 9px; }
+  .header a:last-child { font-size: 11px; }
+  .hero {
+    justify-items: center;
+    min-height: 0;
+    padding: 40px 16px 70px;
+    background-image: linear-gradient(#00193365, #00193392), url("/admin/mosque-sketch.webp");
+    background-position: 63% center;
+  }
+  .card { padding: 24px 20px; }
+  .title { font-size: 25px; }
 }

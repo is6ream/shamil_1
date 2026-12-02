@@ -28,23 +28,16 @@
   color: var(--danger);
 }
 
-.spinner {
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--surface-sunken);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+[data-admin-theme] .state {
+  background: var(--surface);
+  border-style: solid;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+[data-admin-theme] .error { background: var(--danger-soft); }
 
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 2.4s;
-  }
+.skeleton {
+  width: min(240px, 80%);
+  height: 8px;
+  border-radius: 10px;
+  background: var(--surface-sunken);
 }

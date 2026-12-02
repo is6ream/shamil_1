@@ -110,3 +110,33 @@
     grid-column: auto;
   }
 }
+
+.list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.list .item {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 0 14px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+}
+
+.item .thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.item .body, .item .actions {
+  grid-column: 1;
+  padding-inline: 14px;
+}
+
+.item .actions :focus-visible { outline-offset: 1px; }

@@ -5,3 +5,15 @@
 .danger:hover {
   background: #8c1d17;
 }
+
+[data-admin-theme] .danger:global(.btn-primary) {
+  border-color: #d6a49e;
+  background: #fff4f1;
+  color: var(--danger);
+}
+
+[data-admin-theme] .danger:global(.btn-primary):hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}

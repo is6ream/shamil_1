@@ -1,41 +1,51 @@
 .page {
-  max-width: 960px;
+  width: 100%;
+  max-width: 1060px;
+  min-width: 0;
 }
 
-.wide {
-  max-width: 1400px;
-}
+.wide { max-width: 1400px; }
 
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-6);
+  gap: 16px;
+  margin-bottom: 23px;
 }
 
+.head > * { min-width: 0; }
+
 .title {
-  font-size: var(--fs-h2);
+  font-size: 34px;
+  line-height: 1.17;
 }
 
 .lead {
-  margin: var(--sp-2) 0 0;
-  max-width: 38em;
+  max-width: 70ch;
+  margin: 9px 0 0;
   color: var(--text-soft);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-3);
+  gap: 10px;
 }
 
-/* Формы — одной колонкой и не шире строки чтения. */
-.form {
-  max-width: 34em;
+.form { max-width: 36em; }
+.submit { margin-top: var(--sp-6); }
+
+@media (max-width: 680px) {
+  .head { gap: 12px; margin-bottom: 15px; }
+  .title { font-size: 27px; }
+  .lead { margin-top: 7px; font-size: 12px; }
+  .actions { width: 100%; gap: 8px; reading-flow: flex-visual; }
+  .actions > :global(.btn) { flex: 1; }
+  .actions > :global(.btn-primary) { flex: 1.5; order: -1; }
 }
 
-.submit {
-  margin-top: var(--sp-6);
+@media (max-width: 680px) {
+  [data-admin-theme] .actions > :global(.btn) { min-height: 44px; padding-inline: 8px; font-size: 12px; }
 }

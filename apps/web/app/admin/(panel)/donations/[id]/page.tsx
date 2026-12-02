@@ -108,7 +108,8 @@ export default function DonationDetailsPage() {
   return (
     <AdminPage
       title={data ? `Пожертвование № ${data.invoiceNo}` : "Пожертвование"}
-      actions={<Link href="/admin/donations">← Ко всем пожертвованиям</Link>}
+      actions={<Link href="/admin/donations" className="btn btn-ghost">← Ко всем пожертвованиям</Link>}
+      isWide
     >
       {isLoading ? <LoadingState /> : null}
       {error ? <ErrorState message={error} onRetry={reload} /> : null}
@@ -119,15 +120,19 @@ export default function DonationDetailsPage() {
               <ConfirmTransferForm donation={data} onConfirmed={reload} />
             </Section>
           ) : null}
-          <Section title="Платёж">
-            <KeyValueList rows={mainRows(data)} />
-          </Section>
-          <Section title={data.contactMasked ? "Контактные данные (скрыты для вашей роли)" : "Контактные данные"}>
-            <KeyValueList rows={personalRows(data)} />
-          </Section>
-          <Section title="Откуда пришёл">
-            <KeyValueList rows={sourceRows(data)} />
-          </Section>
+          <div className={styles.detailGrid}>
+            <Section title="Платёж">
+              <KeyValueList rows={mainRows(data)} />
+            </Section>
+            <div className={styles.detailAside}>
+              <Section title={data.contactMasked ? "Контактные данные (скрыты для вашей роли)" : "Контактные данные"}>
+                <KeyValueList rows={personalRows(data)} />
+              </Section>
+              <Section title="Откуда пришёл">
+                <KeyValueList rows={sourceRows(data)} />
+              </Section>
+            </div>
+          </div>
           <Section title="История платежа">
             {data.events.length === 0 ? (
               <p className={styles.muted}>Событий от платёжной системы нет.</p>

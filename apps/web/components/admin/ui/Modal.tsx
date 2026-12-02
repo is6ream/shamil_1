@@ -158,7 +158,7 @@ function ConfirmBody({
           onChange={(event) => setTyped(event.target.value)}
           inputMode="decimal"
           autoComplete="off"
-          autoFocus
+          data-autofocus
         />
       ) : null}
       <div className={styles.actions}>

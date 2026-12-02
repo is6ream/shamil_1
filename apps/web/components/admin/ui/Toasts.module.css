@@ -39,3 +39,27 @@
     animation: none;
   }
 }
+
+[data-admin-theme] .region {
+  right: 20px;
+  left: auto;
+  width: min(390px, calc(100vw - 40px));
+  transform: none;
+}
+
+[data-admin-theme] .toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid var(--admin-nav-line);
+  border-radius: 13px;
+  background: var(--admin-nav);
+  color: var(--admin-ivory);
+}
+
+[data-admin-theme] .toast svg { flex: none; color: var(--admin-gold); }
+[data-admin-theme] .error { border-color: #a45b54; background: var(--danger); }
+
+@media (max-width: 1040px) {
+  [data-admin-theme] .region { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

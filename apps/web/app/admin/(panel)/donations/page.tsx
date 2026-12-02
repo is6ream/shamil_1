@@ -7,6 +7,7 @@ import { DonationFiltersForm } from "@/components/admin/donations/DonationFilter
 import styles from "@/components/admin/donations/donations.module.css";
 import { DonationsTable } from "@/components/admin/donations/DonationsTable";
 import { ManualDonationDialog } from "@/components/admin/donations/ManualDonationDialog";
+import { DownloadIcon, PlusIcon } from "@/components/admin/ui/AdminIcons";
 import { Button } from "@/components/admin/ui/Button";
 import { Pagination } from "@/components/admin/ui/DataTable";
 import { EmptyState, ErrorState, LoadingState } from "@/components/admin/ui/StateViews";
@@ -21,7 +22,7 @@ import { withQuery } from "@/lib/admin/query";
 import { useAdminSession } from "@/lib/admin/session";
 import type { AdminDonation, Paged } from "@/lib/admin/types";
 import { useRegionOptions } from "@/lib/admin/use-regions";
-import { formatCount, plural } from "@/lib/format";
+import { formatCount } from "@/lib/format";
 
 export default function DonationsPage() {
   const { client, can } = useAdminSession();
@@ -64,11 +65,13 @@ export default function DonationsPage() {
 
   const actions = (
     <>
-      {can("manualDonations") ? <Button onClick={() => setIsManualOpen(true)}>Внести поступление</Button> : null}
       {can("exportCsv") ? (
         <Button variant="ghost" isBusy={isExporting} onClick={handleExport}>
-          Скачать CSV
+          <DownloadIcon width={17} height={17} /> Скачать CSV
         </Button>
+      ) : null}
+      {can("manualDonations") ? (
+        <Button onClick={() => setIsManualOpen(true)}><PlusIcon width={17} height={17} /> Внести поступление</Button>
       ) : null}
     </>
   );
@@ -76,7 +79,7 @@ export default function DonationsPage() {
   return (
     <AdminPage
       title="Пожертвования"
-      lead="Все поступления: онлайн и внесённые вручную. Время — по Уфе."
+      lead="Онлайн и ручные поступления · время Уфы"
       actions={actions}
       isWide
     >
@@ -99,13 +102,13 @@ export default function DonationsPage() {
         </EmptyState>
       ) : null}
       {data !== null && data.items.length > 0 ? (
-        <>
+        <div className={styles.summaryCard}>
           <p className={styles.summary}>
-            Найдено {formatCount(data.total)} {plural(data.total, ["запись", "записи", "записей"])}
+            Найдено записей: <strong>{formatCount(data.total)}</strong>
           </p>
           <DonationsTable rows={data.items} />
           <Pagination page={page} pageCount={pageCount} onChange={setPage} />
-        </>
+        </div>
       ) : null}
 
       <ManualDonationDialog

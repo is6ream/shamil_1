@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+import { CheckMarkIcon } from "@/components/icons/Icons";
+
+import { AlertIcon } from "./AdminIcons";
 import styles from "./Toasts.module.css";
 
 /** Типовой текст после сохранения контента: правка видна на сайте не мгновенно. */
@@ -67,6 +70,7 @@ export function ToastProvider({ children }: { readonly children: ReactNode }) {
       <div className={styles.region} role="status" aria-live="polite">
         {items.map((item) => (
           <p key={item.id} className={`${styles.toast} ${item.kind === "error" ? styles.error : ""}`}>
+            {item.kind === "error" ? <AlertIcon /> : <CheckMarkIcon width={20} height={20} />}
             {item.message}
           </p>
         ))}

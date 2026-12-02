@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ChevronRightIcon, EditIcon } from "@/components/admin/ui/AdminIcons";
 import { Badge } from "@/components/admin/ui/Blocks";
 import { DataTable } from "@/components/admin/ui/DataTable";
 import type { Column } from "@/components/admin/ui/DataTable";
@@ -71,7 +72,7 @@ const COLUMNS: readonly Column<AdminDonation>[] = [
         № {row.invoiceNo}
         {row.adminComment ? (
           <span className={styles.commentMark} title="Есть комментарий" aria-label="есть комментарий">
-            ✎
+            <EditIcon width={14} height={14} />
           </span>
         ) : null}
       </Link>
@@ -105,5 +106,28 @@ const COLUMNS: readonly Column<AdminDonation>[] = [
 ];
 
 export function DonationsTable({ rows }: { readonly rows: readonly AdminDonation[] }) {
-  return <DataTable caption="Пожертвования" columns={COLUMNS} rows={rows} rowKey={(row) => row.id} />;
+  return (
+    <>
+      <div className={styles.desktopDonations}>
+        <DataTable caption="Пожертвования" columns={COLUMNS} rows={rows} rowKey={(row) => row.id} />
+      </div>
+      <ul className={styles.mobileDonations} aria-label="Пожертвования">
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Link href={`/admin/donations/${row.id}`} className={styles.mobileRow}>
+              <span className={styles.rowInvoice}>№ {row.invoiceNo}</span>
+              <span className={styles.rowAmount}>
+                <span><AmountCell donation={row} /></span>
+                <ChevronRightIcon width={15} height={15} />
+              </span>
+              <time className={styles.rowDate} dateTime={row.createdAt}>{formatDateTime(row.createdAt)}</time>
+              <span className={styles.rowMeta}>{methodLabel(row.method)}</span>
+              <span><DonationStatusBadge status={row.status} /></span>
+              <span className={styles.rowMeta}>{row.region?.name ?? "—"}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }

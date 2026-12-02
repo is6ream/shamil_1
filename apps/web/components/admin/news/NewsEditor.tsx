@@ -194,7 +194,7 @@ export function NewsEditor({ post, onChanged }: Props) {
                 Снять с публикации
               </Button>
             )}
-            <Button variant="ghost" onClick={() => setIsDeleting(true)}>
+            <Button variant="danger" onClick={() => setIsDeleting(true)}>
               Удалить
             </Button>
           </FormActions>

@@ -4,9 +4,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
+import { AdminBrand, PublicSiteLink } from "@/components/admin/AdminBrand";
+import { EmailIcon, EyeIcon, HiddenEyeIcon, KeyIcon } from "@/components/admin/ui/AdminIcons";
 import { Button } from "@/components/admin/ui/Button";
 import { FormErrors, TextField } from "@/components/admin/ui/Field";
+import fieldStyles from "@/components/admin/ui/Field.module.css";
 import { LoadingState } from "@/components/admin/ui/StateViews";
+import { ArrowRightIcon } from "@/components/icons/Icons";
 import { AdminApiError, errorMessage } from "@/lib/admin/errors";
 import { ADMIN_HOME } from "@/lib/admin/navigation";
 import { useAdminSession } from "@/lib/admin/session";
@@ -18,6 +22,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -45,39 +50,56 @@ export default function LoginPage() {
     }
   }
 
-  if (state.status !== "anonymous" && state.status !== "unavailable") {
-    return <LoadingState label="Проверяем вход…" />;
-  }
-
+  const canSignIn = state.status === "anonymous" || state.status === "unavailable";
   return (
-    <main className={styles.page}>
-      <form className={`card ${styles.card}`} onSubmit={handleSubmit} noValidate={false}>
-        <h1 className={styles.title}>Вход в админку</h1>
-        <p className={styles.lead}>Мечеть «Шамиль»</p>
-        <TextField
-          label="Электронная почта"
-          type="email"
-          name="email"
-          autoComplete="username"
-          inputMode="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <TextField
-          label="Пароль"
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
-        <FormErrors messages={errors} />
-        <Button type="submit" className={`btn-block ${styles.submit}`} isBusy={isSubmitting}>
-          Войти
-        </Button>
-      </form>
-    </main>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <AdminBrand isLogin />
+        <PublicSiteLink />
+      </header>
+      <main className={styles.hero}>
+        <section className={styles.card}>
+          <h1 className={styles.title}>Вход в админку</h1>
+          <p className={styles.lead}>Мечеть «Шамиль»</p>
+          {canSignIn ? (
+            <form className={styles.form} onSubmit={handleSubmit}>
+              <TextField
+                label="Электронная почта"
+                type="email"
+                name="email"
+                autoComplete="username"
+                inputMode="email"
+                required
+                icon={<EmailIcon />}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+              <TextField
+                label="Пароль"
+                type={isPasswordVisible ? "text" : "password"}
+                name="password"
+                autoComplete="current-password"
+                required
+                icon={<KeyIcon />}
+                trailingAction={
+                  <button type="button" className={fieldStyles.controlButton}
+                    aria-label={isPasswordVisible ? "Скрыть пароль" : "Показать пароль"}
+                    onClick={() => setIsPasswordVisible((visible) => !visible)}>
+                    {isPasswordVisible ? <HiddenEyeIcon /> : <EyeIcon />}
+                  </button>
+                }
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+              <FormErrors messages={errors} />
+              <Button type="submit" className={`btn-block ${styles.submit}`} isBusy={isSubmitting}>
+                Войти <ArrowRightIcon width={20} height={20} />
+              </Button>
+            </form>
+          ) : <LoadingState label="Проверяем вход…" />}
+        </section>
+        <span className={styles.caption}>Эскиз будущей мечети</span>
+      </main>
+    </div>
   );
 }

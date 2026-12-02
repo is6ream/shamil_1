@@ -92,17 +92,6 @@
   margin-top: 0 !important;
 }
 
-@media (min-width: 720px) {
-  .filterRow {
-    grid-template-columns: 2fr 1fr 1fr;
-    align-items: start;
-  }
-
-  .filterGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 @media (max-width: 720px) {
   .stacked,
   .mismatch {
@@ -141,4 +130,148 @@
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
+}
+.summaryCard {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.summaryCard .summary {
+  margin: 0;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.desktopDonations > div { border: 0; border-radius: 0; }
+.desktopDonations table { min-width: 860px; }
+.mobileDonations { display: none; }
+
+@media (max-width: 820px) {
+  .desktopDonations { display: none; }
+
+  .mobileDonations {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobileDonations li + li { border-top: 1px solid var(--border); }
+  .mobileDonations li:nth-child(even) { background: #fdfbf7; }
+
+  .mobileRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 5px 9px;
+    padding: 13px 14px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mobileRow:hover { background: var(--admin-paper); }
+  .mobileRow:focus-visible { outline-offset: -3px; }
+
+  .rowInvoice {
+    color: var(--accent);
+    font-weight: 750;
+    align-self: center;
+  }
+
+  .rowAmount {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 3px;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.2;
+    text-align: right;
+  }
+
+  .rowAmount > svg { margin-top: 3px; flex: none; }
+  .rowAmount .mismatch { padding-inline: 0; }
+  .rowDate, .rowMeta { font-size: 11px; }
+  .rowDate { color: var(--text-soft); }
+  .rowMeta { text-align: right; }
+}
+
+.filters {
+  padding: 21px 23px;
+  border-radius: var(--r-card);
+}
+
+.filterRow, .filterGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.filterRow > :first-child, .filterActions { grid-column: 1 / -1; }
+.filterActions { margin-top: 0; align-items: center; }
+
+.detailGrid, .detailAside {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+
+.detailAside > section, .detailGrid > section { margin-top: 0 !important; }
+.detailGrid { margin-block: 16px; }
+
+@media (min-width: 681px) {
+  .filterRow { grid-template-columns: minmax(0, 1.4fr) minmax(0, .75fr) minmax(0, 1fr); }
+  .filterRow > :first-child { grid-column: auto; }
+  .filterGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 875px) {
+  .detailGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (min-width: 1320px) {
+  .filterRow {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .filterRow .filterActions { grid-column: auto; padding-top: 23px; }
+  .filterGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .filters { padding: 15px 16px; }
+  .filterRow { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  [data-admin-theme] .filterRow select { padding-right: 27px; font-size: 13px; }
+  .filterActions { align-items: stretch; }
+  [data-admin-theme] .filterActions > button {
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .filterRow { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
+  [data-admin-theme] .filterRow select { font-size: 12px; }
+  [data-admin-theme] .filterRow input::placeholder { font-size: 13px; }
+  .mobileRow { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+  .rowAmount { font-size: 16px; }
+}
+
+.manualForm > :last-child {
+  justify-content: flex-end;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+.filterGrid[hidden] { display: none; }
+.filterReset { margin-top: 12px; }
+
+@media (min-width: 681px) {
+  .manualPair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .manualPair > * { margin-top: 0 !important; }
 }
