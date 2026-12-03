@@ -3,6 +3,8 @@
   padding-top: 10px;
 }
 
+.theme { display: contents; }
+
 .badge {
   display: inline-flex;
   align-items: center;

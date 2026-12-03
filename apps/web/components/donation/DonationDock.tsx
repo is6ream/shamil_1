@@ -14,6 +14,7 @@ import { DonationAdapter } from "./DonationAdapter";
 import styles from "./DonationDock.module.css";
 import { useDonationReminder } from "./useDonationReminder";
 
+const INLINE_QUERY = "(width < 768px)";
 const INSET = 12;
 const HANDLE = "[data-donation-drag-handle]";
 const INTERACTIVE = "a, button, input, select, textarea, label, summary, [contenteditable]";
@@ -45,7 +46,8 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
   const [reminding, clearReminder] = useDonationReminder(launcher, openedOnce);
 
   const expand = useCallback((source?: HTMLElement) => {
-    if (!panel.current?.hidden) return;
+    const dock = panel.current;
+    if (!dock || dock.dataset.open === "true" || window.matchMedia(INLINE_QUERY).matches) return;
     returnFocus.current = source ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setOpenedOnce(true);
     clearReminder();
@@ -97,6 +99,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
     if (!dock) return;
     const hash = `#${SECTION_IDS.donate}`;
     function reveal(event: Event) {
+      if (window.matchMedia(INLINE_QUERY).matches) return;
       event.preventDefault();
       expand();
     }
@@ -117,7 +120,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
     const dock = panel.current;
     if (!dock || !open) return;
     function resize() {
-      if (!dock || dock.hidden) return;
+      if (!dock || window.matchMedia(INLINE_QUERY).matches) return;
       setPosition(current => {
         if (!current) return current;
         const next = fit(current, dock);
@@ -151,7 +154,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
   function startDrag(event: PointerEvent<HTMLElement>) {
     const dock = event.currentTarget;
     const target = event.target;
-    if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary ||
+    if (window.matchMedia(INLINE_QUERY).matches || event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary ||
         !(target instanceof Element) || target.closest(INTERACTIVE)) return;
     const handle = target.closest<HTMLElement>(HANDLE);
     if (!handle) return;
@@ -206,7 +209,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
         id={SECTION_IDS.donate}
         className={styles.panel}
         aria-label="Форма пожертвования"
-        hidden={!open}
+        data-open={open}
         data-moved={position ? "" : undefined}
         style={offset}
         onPointerDown={startDrag}
@@ -215,7 +218,7 @@ export function DonationDock({ regions }: { readonly regions: readonly Region[] 
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
         onKeyDown={(event) => {
-          if (!window.matchMedia(DONATION_DESKTOP_QUERY).matches && event.key === "Escape" && !event.defaultPrevented) {
+          if (!window.matchMedia(INLINE_QUERY).matches && !window.matchMedia(DONATION_DESKTOP_QUERY).matches && event.key === "Escape" && !event.defaultPrevented) {
             event.preventDefault();
             collapse();
           }

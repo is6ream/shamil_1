@@ -71,7 +71,7 @@ export function SiteHeader({ phone = ORGANIZATION.phone, landing = false }: Prop
     <header className={landing ? `${styles.header} ${styles.landing} on-dark` : styles.header}>
       <div className={styles.inner}>
         <Link className={styles.brand} href="/" aria-label="Мечеть «Шамиль» — на главную">
-          <BrandMark hasTagline />
+          <BrandMark hasTagline mobileLogoSrc={landing ? "/brand/logo-one-minaret.webp" : undefined} />
         </Link>
 
         <nav className={styles.nav} aria-label="Разделы сайта">

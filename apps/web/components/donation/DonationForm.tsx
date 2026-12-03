@@ -85,7 +85,11 @@ export function DonationForm({
 
   const focusAmount = () => {
     requestAnimationFrame(() => {
-      amountInput.current?.focus({ preventScroll: true });
+      const input = amountInput.current;
+      if (headerAction && window.matchMedia("(width < 768px)").matches) {
+        input?.scrollIntoView({ block: "nearest" });
+      }
+      input?.focus({ preventScroll: true });
       amountInput.current?.select();
     });
   };

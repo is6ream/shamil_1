@@ -50,8 +50,14 @@ export default async function HomePage() {
       <main className={styles.page}>
         <div className={styles.heroBackdrop} aria-hidden="true" />
         <div className={styles.hero} id={SECTION_IDS.hero}>
-          <div className={`${styles.wrap} ${styles.head} on-dark`}>
-            <HeroIntro campaign={campaign} hero={content.hero} goal={activeGoal} video={videos[0] ?? null} />
+          <div className={`${styles.wrap} ${styles.head}`}>
+            <HeroIntro
+              campaign={campaign}
+              hero={content.hero}
+              goal={activeGoal}
+              video={videos[0] ?? null}
+              donation={<DonationDock regions={regions} />}
+            />
           </div>
         </div>
 
@@ -95,7 +101,6 @@ export default async function HomePage() {
       </main>
 
       <SiteFooter contacts={content.contacts} className={styles.footerTheme} />
-      <DonationDock regions={regions} />
     </>
   );
 }

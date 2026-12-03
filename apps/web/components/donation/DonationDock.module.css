@@ -7,8 +7,11 @@
   margin: 0;
 }
 
-.launcher[hidden],
-.panel[hidden] { display: none; }
+.launcher[hidden] { display: none; }
+
+@media (width >= 768px) {
+  .panel[data-open="false"] { display: none; }
+}
 
 :global(body):has(dialog:modal) .launcher { visibility: hidden; }
 
@@ -105,13 +108,28 @@
 
 .minimize:hover { background: #ead3ad; }
 .minimize svg { width: 17px; height: 17px; }
-@media (hover: hover) and (pointer: fine) {
+@media (width >= 768px) and (hover: hover) and (pointer: fine) {
   .panel [data-donation-drag-handle] { cursor: grab; }
   .panel[data-dragging] [data-donation-drag-handle] { cursor: grabbing; user-select: none; }
 }
 
-@media (max-width: 419px) {
-  .launcher, .panel { --dock-edge: 12px; }
+@media (width < 768px) {
+  .panel,
+  .panel[data-moved] {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-block: 16px;
+    background: linear-gradient(145deg, #fbf5e9, #f0dfc4);
+    backdrop-filter: none;
+  }
+
+  .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .panel .minimize { display: none; }
 }
 
 @media (width < 901px) {
